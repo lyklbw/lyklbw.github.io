@@ -101,6 +101,22 @@ nav a:hover, a:hover {
 }
 
 /* 首页经历卡片（教育 / 科研 / 活动）：紧凑两行布局 */
+/* 个人简介 */
+.bio {
+  text-align: left;
+  margin-bottom: 8px;
+}
+.bio p {
+  margin: 0 0 10px;
+}
+.bio a {
+  margin: 0;
+}
+/* 中文简介里的英文名、数字用 Times，汉字仍是宋体（宋体自带的西文字形像等宽字体） */
+.bio:lang(zh) p {
+  font-family: 'Times New Roman', 'SimSun', '宋体', serif;
+}
+
 .entry-list {
   display: flex;
   flex-direction: column;

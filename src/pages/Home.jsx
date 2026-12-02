@@ -4,7 +4,55 @@ import { useLocation } from 'react-router-dom';
 import BlogSection from '../components/BlogSection';
 import TravelSection from '../components/TravelSection';
 
+// 导师主页（均为学校官方页面）
+const ADVISOR_PAGES = {
+  yidanHu: 'https://yidanhu.csec.rit.edu/',
+  dongZhu: 'https://eic.hust.edu.cn/aprofessor/zhudong/',
+  xudongWang: 'https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/?id=475',
+};
 
+const Ext = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+);
+
+// 个人简介
+function Bio({ isZh }) {
+  if (isZh) {
+    return (
+      <div className="bio" lang="zh">
+        <p>
+          我目前是美国罗切斯特理工学院（RIT）Golisano 计算与信息科学学院的一年级博士生，导师为
+          {' '}<Ext href={ADVISOR_PAGES.yidanHu}>Yidan Hu</Ext>{' '}
+          助理教授。我的研究方向为数据隐私，重点关注隐私保护机器学习。
+        </p>
+        <p>
+          2026 年，我毕业于华中科技大学电子信息与通信学院，获通信工程专业工学学士学位。本科期间，我有幸在
+          <Ext href={ADVISOR_PAGES.dongZhu}>朱冬</Ext>
+          副教授指导下开展综合孔径微波辐射计信号处理方面的研究，并在香港科技大学（广州）
+          <Ext href={ADVISOR_PAGES.xudongWang}>王旭东</Ext>
+          教授指导下从事联邦学习方向的科研实习。
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="bio" lang="en">
+      <p>
+        I am a first-year Ph.D. student in the Golisano College of Computing and Information Sciences (GCCIS)
+        at Rochester Institute of Technology (RIT), advised by Prof. <Ext href={ADVISOR_PAGES.yidanHu}>Yidan Hu</Ext>.
+        My research focuses on data privacy, with a particular emphasis on privacy-preserving machine learning.
+      </p>
+      <p>
+        I received my B.Eng. in Communication Engineering from the School of Electronic Information and
+        Communications (EIC) at Huazhong University of Science and Technology (HUST) in 2026. During my
+        undergraduate studies, I was fortunate to work with Prof. <Ext href={ADVISOR_PAGES.dongZhu}>Dong Zhu</Ext> on
+        signal processing for synthetic aperture interferometric radiometers. I was also a research intern at the
+        Hong Kong University of Science and Technology (Guangzhou), working on federated learning under the
+        supervision of Prof. <Ext href={ADVISOR_PAGES.xudongWang}>Xudong Wang</Ext>.
+      </p>
+    </div>
+  );
+}
 
 const educations = [
   {
@@ -41,13 +89,13 @@ const educations = [
     img: '/images/site/rit_avatar.png',
     school: '罗切斯特理工学院',
     degree: 'PhD Student',
-    major: 'Computing Information and Science',
+    major: 'Computing and Information Sciences',
     period: '2026 - ?',
     location: '罗切斯特 美国',
     en: {
       school: 'Rochester Institute of Technology',
       degree: 'PhD Student',
-      major: 'Computing Information and Science',
+      major: 'Computing and Information Sciences',
       period: '2026 - ?',
       location: 'Rochester USA',
     }
@@ -93,7 +141,7 @@ const researches = [
     alt: 'HUST EIC',
     zh: {
       title: '国家多光谱信息处理重点实验室',
-      sub: '朱冬教授指导',
+      sub: '朱冬副教授指导',
       period: '2025.1 - 至今',
       meta: '信号处理',
     },
@@ -224,6 +272,10 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* 个人简介 */}
+      <h2 className="section-title" data-section="about">{isZh ? '个人简介' : 'About Me'}</h2>
+      <Bio isZh={isZh} />
 
       {/* 教育经历板块 */}
       <h2 className="section-title" data-section="education">{isZh ? '教育经历' : 'Education'}</h2>

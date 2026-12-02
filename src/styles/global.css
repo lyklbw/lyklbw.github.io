@@ -90,10 +90,100 @@ nav a:hover, a:hover {
   justify-content: flex-start;
   gap: 32px;
   margin-bottom: 16px;
-  padding-left: 4vw;
 }
-.avatar-img {
-  margin-left: 2vw;
+.profile-text {
+  min-width: 0;
+  text-align: left;
+}
+/* 全局 a 有左右 8px 外边距；第一个按钮（Email）去掉左边距，和名字左对齐 */
+.profile-text a:first-child {
+  margin-left: 0;
+}
+
+/* 首页经历卡片（教育 / 科研 / 活动）：紧凑两行布局 */
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.entry-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  padding: 10px 16px;
+}
+.entry-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-right: 14px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.entry-body {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.45;
+}
+.entry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 16px;
+}
+/* 左侧文字过长时在自己的列内换行，右侧时间/地点始终靠右对齐 */
+.entry-row > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.entry-title {
+  font-weight: bold;
+  font-size: 17px;
+}
+.entry-sub {
+  font-size: 14.5px;
+}
+.entry-meta {
+  color: #888;
+  font-size: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+}
+.entry-note {
+  color: #888;
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+/* 覆盖下方 ≤480px 的通用结构选择器（.card > div > div > div 会强制居中） */
+@media (max-width: 480px) {
+  .card .entry-body,
+  .card .entry-row,
+  .card .entry-note {
+    text-align: left !important;
+  }
+  /* 手机屏幕太窄：右侧信息换到下一行 */
+  .card .entry-row {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+  }
+  .entry-row > :first-child {
+    flex-basis: 100%;
+  }
+  .entry-logo {
+    width: 40px;
+    height: 40px;
+    margin-right: 12px;
+  }
+  .entry-meta {
+    white-space: normal;
+    text-align: left;
+  }
 }
 
 /* 响应式 */
@@ -108,19 +198,32 @@ nav a:hover, a:hover {
     margin-top: 32px;
     margin-bottom: 16px;
   }
+  /* 中等宽度（平板、浏览器放大）：头像和文字仍左右并排，头像略小 */
   .profile-row {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding-left: 0;
-    text-align: center;
+    gap: 24px;
   }
   .avatar-img {
-    margin-left: 0 !important;
-    margin-top: 0;
-    width: 80px !important;
-    height: 80px !important;
+    width: 120px !important;
+    height: 120px !important;
+  }
+}
+
+/* 窄屏：上下排列，头像和文字一起左对齐（不再头像居中、文字靠左） */
+@media (max-width: 560px) {
+  .profile-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .avatar-img {
+    width: 96px !important;
+    height: 96px !important;
     border-radius: 8px !important;
+  }
+  /* 压过下方 ≤480px 的通用结构选择器（.card > div > div > div 会把邮箱/GitHub 一行居中） */
+  .card .profile-text,
+  .card .profile-text > div {
+    text-align: left !important;
   }
 }
 
@@ -152,32 +255,65 @@ nav a:hover, a:hover {
   }
 }
 
-/* 博客列表页面的响应式样式 */
-@media (max-width: 768px) {
-  /* 博客分类导航在小屏幕下垂直排列 */
-  .card > div > div:first-child > div {
-    flex-direction: column !important;
-    gap: 12px !important;
+/* 首页博客列表：日期 | [分类标签] 标题 */
+.blog-list {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  padding: 4px 16px;
+  margin-bottom: 24px;
+}
+.blog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3eee2;
+}
+.blog-row:last-child {
+  border-bottom: none;
+}
+.blog-date {
+  color: #888;
+  font-size: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.blog-head {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+}
+.blog-tag {
+  display: inline-block;
+  color: #5F4B3B;
+  background: #FFE4B5;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.5;
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.post-tags {
+  margin-bottom: 12px;
+}
+.blog-link {
+  color: #5F4B3B;
+  font-size: 15.5px;
+}
+@media (max-width: 480px) {
+  .blog-row {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 2px;
   }
-  
-  .card > div > div:first-child > div > a {
-    text-align: center !important;
-    width: 100% !important;
+  .blog-head {
+    text-align: left;
   }
-  
-  /* 博客列表项在小屏幕下垂直排列 */
-  .card > div > ul > li {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
-  }
-  
-  .card > div > ul > li > div {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
-  }
-} 
+}
 
 /* 代码块美化 */
 .markdown-body pre {
@@ -411,38 +547,577 @@ nav a:hover, a:hover {
   }
 }
 
-/* 访客地图（MapMyVisitors） */
-.visitor-map-card {
-  width: min(280px, 90vw);
-  margin: 8px auto 0;
-  background: #fffbe6;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  padding: 12px;
-  box-sizing: border-box;
-}
 
-.visitor-map-caption {
-  font-family: 'Noto Serif SC', 'SimSun', '宋体', serif;
-  font-size: 12px;
-  color: #5F4B3B;
-  opacity: 0.75;
-  text-align: center;
-  margin-bottom: 6px;
-}
 
-.visitor-map-widget {
-  width: 100%;
-  overflow: hidden;
+
+/* ===== 旅行照片地图（Something Interesting） ===== */
+.travel-section {
+  text-align: left;
+  margin-bottom: 8px;
+}
+.travel-intro {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.travel-map-wrap {
+  position: relative;
+  background: #fff;
   border-radius: 8px;
-  line-height: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  overflow: visible;
+}
+.travel-map,
+.travel-map-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 960 / 455;
+  border-radius: 8px;
+}
+.travel-map {
+  height: auto;
+  cursor: grab;
+  user-select: none;
+}
+.travel-map:active {
+  cursor: grabbing;
+}
+.travel-map-placeholder {
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.travel-land {
+  fill: #e6ddcb;
+}
+.travel-borders {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+.travel-pin-g {
+  cursor: pointer;
+  outline: none;
+}
+.travel-pin-hit {
+  fill: transparent;
+}
+.travel-pin {
+  fill: #c0563f;
+  fill-opacity: 0.88;
+  stroke: #fff;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: fill 0.15s;
+}
+.travel-pin-g:hover .travel-pin,
+.travel-pin-g:focus .travel-pin {
+  fill: #8f3a28;
+}
+/* 合并了多个地点的圆点：外加一圈细环，提示“点击放大” */
+.travel-pin-ring {
+  fill: none;
+  stroke: #c0563f;
+  stroke-width: 1.2;
+  stroke-opacity: 0.7;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+/* 去过但没有照片的地方：空心小圆点 */
+.travel-dot-g {
+  cursor: pointer;
+  outline: none;
+}
+.travel-dot {
+  fill: #fffaf0;
+  stroke: #c0563f;
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: fill 0.15s;
+}
+.travel-dot-g:hover .travel-dot,
+.travel-dot-g:focus .travel-dot {
+  fill: #f3c9bd;
+}
+.travel-dot-ring {
+  fill: none;
+  stroke: #c0563f;
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.travel-dot-label {
+  position: absolute;
+  z-index: 21;
+  transform: translate(-50%, calc(-100% - 12px));
+  max-width: 260px;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #5F4B3B;
+  text-align: center;
+  pointer-events: none;
+}
+.travel-preview-nearby {
+  padding: 2px 4px 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #8a7a6c;
+}
+.travel-here-dot circle {
+  fill: #3f7d5a;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.travel-here-arrow {
+  fill: none;
+  stroke: #3f7d5a;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.travel-here-head {
+  fill: #3f7d5a;
+}
+.travel-here text {
+  fill: #3f7d5a;
+  font-size: 12px;
+  font-weight: bold;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+.travel-zoom {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column !important;
+  gap: 4px;
+}
+.travel-zoom button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #e6ddcb;
+  border-radius: 6px;
+  background: #fffbe6;
+  color: #5F4B3B;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.travel-zoom button:hover {
+  background: #FFE4B5;
+}
+/* 悬停预览：照片卡片，上方叠地点，下方叠“时间 | 快门 | 光圈 | ISO | 焦距” */
+.travel-preview {
+  position: absolute;
+  z-index: 20;
+  width: 280px;
+  max-height: 400px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin-left: 14px;
+  transform: translateY(-24px);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  padding: 6px;
+  text-align: left !important;
+}
+.travel-preview.flip {
+  margin-left: -14px;
+  transform: translate(-100%, -24px);
+}
+.travel-preview.up {
+  transform: translateY(calc(-100% + 24px));
+}
+.travel-preview.flip.up {
+  transform: translate(-100%, calc(-100% + 24px));
+}
+.travel-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.travel-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  background: #222;
+}
+.travel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.travel-card-place,
+.travel-card-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 5px 7px;
+  font: 10.5px/1.3 ui-monospace, Consolas, 'Courier New', monospace;
+  color: #fff;
+  text-align: left;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.travel-card-place {
+  top: 0;
+  background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0));
+}
+.travel-card-meta {
+  bottom: 0;
+  white-space: normal; /* 时间和相机参数放不下时换行，不截断 */
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.5));
+}
+.travel-hint,
+.travel-thanks {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #888;
+}
+.travel-thanks a {
+  color: #5F4B3B;
+  margin: 0;
+}
+.travel-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.85);
+}
+.travel-lightbox-figure {
+  position: relative;
+  margin: 0;
+  max-width: min(1100px, 94vw);
+  background: #fffbe6;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+.travel-lightbox-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  background: #111;
+}
+.travel-lightbox-figure figcaption {
+  padding: 10px 14px 12px;
+  text-align: left;
+}
+.travel-lightbox-place {
+  font-size: 16px;
+  color: #5F4B3B;
+  font-weight: bold;
+}
+.travel-lightbox-meta {
+  margin-top: 3px;
+  font: 12.5px/1.4 ui-monospace, Consolas, monospace;
+  color: #888;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.travel-lightbox-close,
+.travel-lightbox-nav {
+  position: absolute;
+  border: none;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+.travel-lightbox-close {
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 22px;
+}
+.travel-lightbox-nav {
+  top: 38%;
+  width: 40px;
+  height: 56px;
+  border-radius: 6px;
+  font-size: 32px;
+}
+.travel-lightbox-nav.prev { left: 8px; }
+.travel-lightbox-nav.next { right: 8px; }
+.travel-lightbox-close:hover,
+.travel-lightbox-nav:hover {
+  background: rgba(0,0,0,0.7);
 }
 
-@media (max-width: 480px) {
-  .visitor-map-card {
-    width: min(240px, 88vw);
-    padding: 10px;
+/* 页脚：网页更新时间 */
+.site-updated {
+  margin-top: 10px;
+  font-size: 13px;
+  font-style: normal;
+  font-family: inherit;
+  color: #9a8a7c;
+}
+
+/* ---- 博客里的交互图（SMOS 笔记图三、图四） ---- */
+.smos-demo {
+  margin: 20px 0 24px;
+  padding: 14px 14px 10px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+.smos-demo-loading {
+  height: 420px;
+  margin: 20px 0;
+  background: #fafafa;
+  border-radius: 10px;
+}
+.smos-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.smos-panel {
+  margin: 0;
+  min-width: 0;
+}
+.smos-panel-title {
+  text-align: center;
+  font-family: Arial, 'Microsoft YaHei', sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #222;
+  margin-bottom: 4px;
+}
+.smos-panel-sub {
+  font-weight: normal;
+  font-size: 13px;
+  color: #444;
+  font-variant-numeric: tabular-nums;
+}
+.smos-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Arial, sans-serif;
+}
+.smos-axis { stroke: #9ca3af; stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+.smos-frame { fill: none; stroke: #333; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.smos-tick line { stroke: #333; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.smos-tick text { font-size: 0.17px; fill: #333; }
+.smos-grid line { stroke: #E5E7EB; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.smos-core { fill: #3B82F6; fill-opacity: 0.2; stroke: #1D4ED8; stroke-opacity: 0.35; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.smos-vec { stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.smos-label {
+  font-size: 0.17px;
+  fill: #222;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 0.06px;
+  stroke-linejoin: round;
+}
+.smos-alias { fill: #EF4444; fill-opacity: 0.15; stroke: #B91C1C; stroke-opacity: 0.35; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.smos-alias.soft { stroke: none; }
+.smos-main { fill: #3B82F6; fill-opacity: 0.3; stroke: #1D4ED8; stroke-opacity: 0.6; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.smos-plus line { stroke: #B91C1C; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.smos-cell { fill: none; stroke: #047857; stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.smos-cell.thick { stroke-width: 2.5; }
+.smos-spoke { stroke: #047857; stroke-opacity: 0.5; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.smos-matrix {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-family: ui-monospace, Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  color: #222;
+}
+.smos-matrix-body {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  column-gap: 14px;
+  row-gap: 1px;
+  padding: 3px 8px;
+  border-left: 1.5px solid #333;
+  border-right: 1.5px solid #333;
+  border-radius: 3px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.smos-controls {
+  margin-top: 12px;
+}
+.smos-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.smos-play {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1;
+  color: #5F4B3B;
+  background: #FAF3DD;
+  border-radius: 50%;
+}
+.smos-slider {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #333;
+  white-space: nowrap;
+}
+.smos-slider input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #5F4B3B;
+  cursor: pointer;
+}
+.smos-value {
+  flex-shrink: 0;
+  min-width: 56px;
+  text-align: right;
+  font-family: ui-monospace, Consolas, 'Courier New', monospace;
+  font-size: 14px;
+  color: #222;
+}
+.smos-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0 44px;
+}
+.smos-presets button {
+  padding: 3px 10px;
+  font-size: 12.5px;
+  color: #5F4B3B;
+  border-radius: 12px;
+}
+.smos-status {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #8a3b3b;
+}
+.smos-status.ok {
+  color: #047857;
+}
+.smos-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.9em;
+  font-style: italic;
+  color: #666;
+}
+@media (max-width: 560px) {
+  .smos-demo {
+    padding: 10px 8px 8px;
+  }
+  .smos-panels {
+    grid-template-columns: 1fr;
+  }
+  .smos-presets {
+    margin-left: 0;
+  }
+  .smos-slider span {
+    display: none;
   }
 }
 
-
+/* 博客正文：表格（GFM）与行内代码 */
+.blog-post table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  font-size: 0.95em;
+}
+.blog-post th,
+.blog-post td {
+  border: 1px solid #e5dccb;
+  padding: 6px 12px;
+  text-align: left;
+}
+.blog-post th {
+  background: #f6efdd;
+  font-weight: bold;
+}
+.blog-post tr:nth-child(even) td {
+  background: #fffdf6;
+}
+.blog-post :not(pre) > code {
+  font-family: ui-monospace, Consolas, 'Courier New', monospace;
+  font-size: 0.88em;
+  background: #f3ecdc;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* 很长的公式块（如 Corbella 方程）在手机上横向滚动，不撑宽页面（MathJax 3 不会自动换行） */
+.blog-post mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  min-width: 0 !important; /* 带编号 (1)(2) 的公式 MathJax 会内联写 min-width，会压过 max-width */
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+.blog-post mjx-container:not([display="true"]) {
+  max-width: 100%;
+}
+/* MathJax 给屏幕阅读器准备的隐藏副本：视觉上被裁掉，但宽度会把手机页面撑宽 */
+.blog-post mjx-assistive-mml {
+  max-width: 100%;
+}
+/* 文章里用 HTML 写了固定宽度的图片（如 width: 400px）：手机上不超出正文宽度 */
+.blog-post img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+/* 文章里用 HTML 写的并排图片（display: flex）：允许缩小，手机上改为上下排列 */
+.blog-post div[style*="display: flex"] > * {
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  .blog-post div[style*="display: flex"] {
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+  }
+  .blog-post div[style*="display: flex"] > * {
+    flex-basis: 100% !important;
+  }
+}

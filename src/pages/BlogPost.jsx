@@ -1,33 +1,76 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ReactMarkdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
-import { stripFrontmatter } from '../lib/frontmatter';
+import remarkGfm from 'remark-gfm'; // 表格、删除线等 GitHub 风格语法（react-markdown 默认不支持表格）
+import { parseFrontmatter } from '../lib/frontmatter';
+import { CATEGORIES } from '../lib/blogs';
+import { protectMath } from '../lib/protectMath';
+
+// 文章里的交互图（<smos-demo name="…">）单独打包，只有用到的文章才加载
+const SmosDemo = lazy(() => import('../components/blog/SmosDemo'));
+
+// MathJax：整个页面只加载一次。返回的 promise 在 MathJax 完全初始化之后才 resolve——
+// 脚本的 onload 时它内部还在初始化，那时调用 typesetPromise 会静默失败（公式全是原始的 $…$）。
+// 不要改写 MathJax.startup.promise：3.2 的 typesetPromise 自己排在它后面，改写会互相等待、卡死后续排版。
+let mathJaxReady = null;
+function loadMathJax() {
+  if (mathJaxReady) return mathJaxReady;
+  mathJaxReady = new Promise((resolve, reject) => {
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+      },
+      svg: { fontCache: 'global' },
+      startup: {
+        typeset: false,
+        ready() {
+          window.MathJax.startup.defaultReady();
+          window.MathJax.startup.promise.then(resolve, reject);
+        },
+      },
+    };
+    const script = document.createElement('script');
+    script.id = 'MathJax-script';
+    script.async = true;
+    script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
+    script.onerror = () => { mathJaxReady = null; reject(new Error('MathJax failed to load')); };
+    document.head.appendChild(script);
+  });
+  return mathJaxReady;
+}
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { tomorrow } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
 export default function BlogPost() {
   const { category, slug } = useParams();
   const { i18n } = useTranslation();
+  const categoryLabel = CATEGORIES[category] && (i18n.language === 'zh' ? CATEGORIES[category].zh : CATEGORIES[category].en);
   const [content, setContent] = useState('');
+  // frontmatter 里写了 raw_math: true 的文章（如从 Jupyter 转来的笔记）：公式原样交给 MathJax，不经过 Markdown 转义。
+  // 旧文章里为了躲开 Markdown 转义写了 \_、\\、\$ 等，保持原来的渲染方式。
+  const [rawMath, setRawMath] = useState(false);
+  // 每次加载新内容递增，用作正文容器的 key：让 React 整块替换正文，
+  // 而不是逐节点比对——MathJax 会改写正文 DOM，逐节点比对会抛 removeChild 错误导致白屏。
+  const [contentVersion, setContentVersion] = useState(0);
   const [selectedImage, setSelectedImage] = useState(null);
   const [touchStart, setTouchStart] = useState(null);
 
   const blogContentRef = useRef(null);
   const [tocItems, setTocItems] = useState([]);
+  // raw_math 文章：公式先换成占位符再给 Markdown 解析，渲染时放回原文（见 lib/protectMath.js）
+  const { text: markdownText, math } = useMemo(
+    () => (rawMath ? protectMath(content) : { text: content, math: [] }),
+    [content, rawMath],
+  );
 
   useEffect(() => {
     const preferredLang = i18n.language === 'zh' ? 'zh' : 'en';
     const fallbackLang = preferredLang === 'en' ? 'zh' : 'en';
-    // 开发模式下额外尝试 /private/blogs（私有笔记本地预览）；生产构建只查公开的 /src/blogs
-    const bases = import.meta.env.DEV ? ['/src/blogs', '/private/blogs'] : ['/src/blogs'];
-    const candidates = [];
-    for (const lang of [preferredLang, fallbackLang]) {
-      for (const base of bases) {
-        candidates.push(`${base}/${category}/${slug}.${lang}.md`);
-      }
-    }
+    // 优先当前语言，没有就用另一种语言
+    const candidates = [preferredLang, fallbackLang].map((lang) => `/src/blogs/${category}/${slug}.${lang}.md`);
 
     const loadContent = async () => {
       for (const path of candidates) {
@@ -38,18 +81,23 @@ export default function BlogPost() {
           }
           const text = await response.text();
           // 开发模式下，不存在的 /src/blogs/*.md 会命中 Vite 的 SPA 兜底返回 index.html（状态仍是 200）。
-          // 必须跳过这类 HTML，才能继续尝试 /private/blogs（私有笔记）等后续候选路径。
+          // 必须跳过这类 HTML，才能继续尝试下一个候选路径（另一种语言）。
           const contentType = response.headers.get('content-type') || '';
           if (contentType.includes('text/html') || /^\s*<!doctype html/i.test(text)) {
             continue;
           }
-          setContent(stripFrontmatter(text));
+          const { data, body } = parseFrontmatter(text);
+          setContent(body);
+          setRawMath(data.raw_math === 'true');
+          setContentVersion((v) => v + 1);
           return;
         } catch (error) {
           console.error('Error loading markdown file:', error);
         }
       }
       setContent('# 文件加载失败\n\n抱歉，无法加载此博客文章。');
+      setRawMath(false);
+      setContentVersion((v) => v + 1);
     };
 
     loadContent();
@@ -57,52 +105,18 @@ export default function BlogPost() {
 
   // 使用MathJax渲染LaTeX公式：只加载一次脚本，并在内容变化时对容器重新排版
   useEffect(() => {
-    if (!blogContentRef.current) return;
-
-    const ensureMathJaxReady = () => {
-      return new Promise((resolve) => {
-        // 已加载并可用
-        if (window.MathJax && window.MathJax.typesetPromise) {
-          resolve();
-          return;
-        }
-        // 若脚本未注入，则注入并配置
-        if (!document.getElementById('MathJax-script')) {
-          window.MathJax = {
-            tex: {
-              inlineMath: [['$', '$']],
-              displayMath: [['$$', '$$']]
-            },
-            svg: { fontCache: 'global' },
-            startup: { typeset: false }
-          };
-          const script = document.createElement('script');
-          script.id = 'MathJax-script';
-          script.async = true;
-          script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
-          script.onload = () => resolve();
-          document.head.appendChild(script);
-        } else {
-          // 已注入但可能尚未就绪，轮询等待
-          const interval = setInterval(() => {
-            if (window.MathJax && window.MathJax.typesetPromise) {
-              clearInterval(interval);
-              resolve();
-            }
-          }, 50);
-        }
-      });
-    };
-
-    ensureMathJaxReady().then(() => {
-      if (window.MathJax && window.MathJax.typesetPromise) {
-        // 仅排版当前博客容器，避免全页重排
-        window.MathJax.typesetPromise([blogContentRef.current]).catch(() => {
-          // 忽略个别排版错误，防止页面崩溃
-        });
-      }
-    });
-  }, [content]);
+    const el = blogContentRef.current;
+    if (!el) return;
+    loadMathJax()
+      .then(() => {
+        if (!el.isConnected) return undefined;
+        const mj = window.MathJax;
+        mj.typesetClear([el]); // 旧正文已被整块替换，清掉 MathJax 对旧公式的记录
+        // MathJax 3.2 的 typesetPromise 自己会排队（接在 startup.promise 后面），连续调用也会依次执行
+        return mj.typesetPromise([el]); // 仅排版当前博客容器，避免全页重排
+      })
+      .catch((err) => console.warn('MathJax typeset failed:', err));
+  }, [contentVersion]); // 正文每次重建都要重新排版公式（即使文字相同，如单语言文章切换语言）
 
   // 复制函数 - 使用useCallback优化
   const handleCopy = useCallback((text, e) => {
@@ -156,7 +170,7 @@ export default function BlogPost() {
     };
     const id = requestAnimationFrame(buildTocFromDom);
     return () => cancelAnimationFrame(id);
-  }, [content, slugify]);
+  }, [contentVersion, slugify]); // 正文重建后标题是新节点，需重新生成目录与锚点 id
 
   // 处理 hash 跳转（页面加载或点击 TOC）
   useEffect(() => {
@@ -229,8 +243,202 @@ export default function BlogPost() {
     };
   }, [selectedImage]);
 
+  // 正文的渲染结果固定下来：BlogPost 因为目录、看大图等原因重新渲染时，不要动正文 DOM。
+  // components 里的函数如果每次渲染都是新的，React 会把这些节点卸载重建——MathJax 排好的公式
+  // 会被还原成原始的 $…$，交互图的状态（滑块位置）也会被重置。
+  const markdownComponents = useMemo(() => ({
+            // 公式占位符 → 原始的 $…$ / $$…$$ 文本，随后由 MathJax 排版
+            span({ node, children, ...props }) {
+              const index = node?.properties?.dataMath;
+              if (index !== undefined && math[Number(index)] !== undefined) {
+                return <span className="math-src">{math[Number(index)]}</span>;
+              }
+              return <span {...props}>{children}</span>;
+            },
+            'smos-demo': function SmosDemoTag({ node }) {
+              const name = node?.properties?.name;
+              const caption = node?.properties?.caption;
+              return (
+                <Suspense fallback={<div className="smos-demo-loading" />}>
+                  <SmosDemo name={name} caption={caption} />
+                </Suspense>
+              );
+            },
+            img({ node, src, alt, ...props }) {
+              return (
+                <div style={{ 
+                  textAlign: 'center', 
+                  margin: '16px 0',
+                  position: 'relative'
+                }}>
+                  <img
+                    src={src}
+                    alt={alt}
+                    style={{
+                      maxWidth: '100%',
+                      height: 'auto',
+                      borderRadius: '8px',
+                      boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                      transition: 'all 0.3s ease',
+                      cursor: 'pointer'
+                    }}
+                    onClick={() => setSelectedImage({ src, alt })}
+                    onLoad={(e) => {
+                      // 图片加载完成后添加加载完成样式
+                      e.target.style.opacity = '1';
+                    }}
+                    onError={(e) => {
+                      // 图片加载失败时显示错误信息
+                      e.target.style.display = 'none';
+                      const errorDiv = e.target.nextSibling;
+                      if (errorDiv) {
+                        errorDiv.style.display = 'block';
+                      }
+                    }}
+                    {...props}
+                  />
+                  {alt && (
+                    <div style={{
+                      marginTop: '8px',
+                      fontSize: '0.9em',
+                      color: '#666',
+                      fontStyle: 'italic'
+                    }}>
+                      {alt}
+                    </div>
+                  )}
+                  <div style={{
+                    display: 'none',
+                    color: '#999',
+                    fontSize: '0.9em',
+                    fontStyle: 'italic'
+                  }}>
+                    图片加载失败
+                  </div>
+                </div>
+              );
+            },
+            blockquote({ node, children, ...props }) {
+              return (
+                <div className="custom-blockquote" style={{
+                  backgroundColor: '#fefefe',
+                  borderLeft: '4px solid #5F4B3B',
+                  borderTop: '1px solid #e8e8e8',
+                  borderRight: '1px solid #e8e8e8',
+                  borderBottom: '1px solid #e8e8e8',
+                  padding: '8px 20px',
+                  margin: '2px 0',
+                  borderRadius: '8px',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+                  fontSize: '0.95em',
+                  lineHeight: '1.7',
+                  position: 'relative',
+                  fontStyle: 'italic',
+                  color: '#4a4a4a',
+                  background: 'linear-gradient(135deg, #fefefe 0%, #f8f9fa 100%)'
+                }}>
+                  <div style={{
+                    position: 'absolute',
+                    top: '-8px',
+                    left: '12px',
+                    fontSize: '24px',
+                    color: '#5F4B3B',
+                    opacity: '0.6',
+                    fontFamily: 'Georgia, serif'
+                  }}>
+                    "
+                  </div>
+                  {children}
+                </div>
+              );
+            },
+            // react-markdown 9 不再传 inline 参数：代码块是 <pre><code>，行内代码只有 <code>。
+            // 所以代码块在 pre 里渲染（带高亮和复制按钮），code 只负责行内代码。
+            code({ node, className, children, ...props }) {
+              return <code className={className} {...props}>{children}</code>;
+            },
+            pre({ node, children, ...props }) {
+              const codeNode = node?.children?.find((c) => c.tagName === 'code');
+              if (!codeNode) return <pre {...props}>{children}</pre>;
+              const className = [].concat(codeNode.properties?.className || []).join(' ');
+              const hastText = (n) => (n.type === 'text' ? n.value : (n.children || []).map(hastText).join(''));
+              const match = /language-(\w+)/.exec(className || '');
+              let language = match ? match[1] : '';
+              
+              // 语言映射 - 统一处理常见的shell语言
+              if (language === 'zsh' || language === 'shell' || language === 'bash') {
+                language = 'bash';
+              }
+              
+              // 处理代码内容，统一格式
+              let codeContent = hastText(codeNode);
+              
+              // 移除开头和结尾的空白字符
+              codeContent = codeContent.replace(/^\s+|\s+$/g, '');
+              
+              // 如果代码块没有指定语言，尝试自动检测
+              if (!language) {
+                // 根据内容特征自动检测语言
+                if (codeContent.includes('pip') || codeContent.includes('python') || codeContent.includes('pyenv')) {
+                  language = 'bash';
+                } else if (codeContent.includes('import') || codeContent.includes('def ') || codeContent.includes('class ')) {
+                  language = 'python';
+                } else if (codeContent.includes('npm') || codeContent.includes('yarn')) {
+                  language = 'bash';
+                } else if (codeContent.includes('git')) {
+                  language = 'bash';
+                } else {
+                  language = 'text'; // 默认使用text
+                }
+              }
+              
+              // 块级代码
+              return (
+                <div style={{ position: 'relative' }}>
+                  <button
+                    className="copy-btn"
+                    onClick={e => handleCopy(codeContent, e)}
+                    type="button"
+                  >
+                    复制
+                  </button>
+                  <SyntaxHighlighter
+                    style={tomorrow}
+                    language={language}
+                    PreTag="div"
+                    customStyle={{
+                      margin: 0,
+                      borderRadius: '8px',
+                      fontSize: '0.9em',
+                      padding: '16px',
+                      lineHeight: '1.5'
+                    }}
+                    showLineNumbers={false}
+                    wrapLines={true}
+                  >
+                    {codeContent}
+                  </SyntaxHighlighter>
+                </div>
+              );
+            }
+  }), [math, handleCopy]);
+  const renderedMarkdown = useMemo(() => (
+    <ReactMarkdown
+      children={markdownText}
+      remarkPlugins={[remarkGfm]}
+      rehypePlugins={[rehypeRaw]}
+      components={markdownComponents}
+    />
+  ), [markdownText, markdownComponents]);
+
   return (
     <div className="blog-post" ref={blogContentRef}>
+      {/* 文章开头的分类标签（首页列表不显示分类） */}
+      {categoryLabel && (
+        <div className="post-tags">
+          <span className="blog-tag">{categoryLabel}</span>
+        </div>
+      )}
       {tocItems.length > 0 && (
         <nav
           aria-label="文章目录"
@@ -265,166 +473,10 @@ export default function BlogPost() {
           </ul>
         </nav>
       )}
-      <ReactMarkdown
-        children={content}
-        rehypePlugins={[rehypeRaw]}
-        components={{
-          img({ node, src, alt, ...props }) {
-            return (
-              <div style={{ 
-                textAlign: 'center', 
-                margin: '16px 0',
-                position: 'relative'
-              }}>
-                <img
-                  src={src}
-                  alt={alt}
-                  style={{
-                    maxWidth: '100%',
-                    height: 'auto',
-                    borderRadius: '8px',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                    transition: 'all 0.3s ease',
-                    cursor: 'pointer'
-                  }}
-                  onClick={() => setSelectedImage({ src, alt })}
-                  onLoad={(e) => {
-                    // 图片加载完成后添加加载完成样式
-                    e.target.style.opacity = '1';
-                  }}
-                  onError={(e) => {
-                    // 图片加载失败时显示错误信息
-                    e.target.style.display = 'none';
-                    const errorDiv = e.target.nextSibling;
-                    if (errorDiv) {
-                      errorDiv.style.display = 'block';
-                    }
-                  }}
-                  {...props}
-                />
-                {alt && (
-                  <div style={{
-                    marginTop: '8px',
-                    fontSize: '0.9em',
-                    color: '#666',
-                    fontStyle: 'italic'
-                  }}>
-                    {alt}
-                  </div>
-                )}
-                <div style={{
-                  display: 'none',
-                  color: '#999',
-                  fontSize: '0.9em',
-                  fontStyle: 'italic'
-                }}>
-                  图片加载失败
-                </div>
-              </div>
-            );
-          },
-          blockquote({ node, children, ...props }) {
-            return (
-              <div className="custom-blockquote" style={{
-                backgroundColor: '#fefefe',
-                borderLeft: '4px solid #5F4B3B',
-                borderTop: '1px solid #e8e8e8',
-                borderRight: '1px solid #e8e8e8',
-                borderBottom: '1px solid #e8e8e8',
-                padding: '8px 20px',
-                margin: '2px 0',
-                borderRadius: '8px',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-                fontSize: '0.95em',
-                lineHeight: '1.7',
-                position: 'relative',
-                fontStyle: 'italic',
-                color: '#4a4a4a',
-                background: 'linear-gradient(135deg, #fefefe 0%, #f8f9fa 100%)'
-              }}>
-                <div style={{
-                  position: 'absolute',
-                  top: '-8px',
-                  left: '12px',
-                  fontSize: '24px',
-                  color: '#5F4B3B',
-                  opacity: '0.6',
-                  fontFamily: 'Georgia, serif'
-                }}>
-                  "
-                </div>
-                {children}
-              </div>
-            );
-          },
-          code({ node, inline, className, children, ...props }) {
-            const match = /language-(\w+)/.exec(className || '');
-            let language = match ? match[1] : '';
-            
-            // 语言映射 - 统一处理常见的shell语言
-            if (language === 'zsh' || language === 'shell' || language === 'bash') {
-              language = 'bash';
-            }
-            
-            if (inline) {
-              return <code className={className} {...props}>{children}</code>;
-            }
-            
-            // 处理代码内容，统一格式
-            let codeContent = String(children);
-            
-            // 移除开头和结尾的空白字符
-            codeContent = codeContent.replace(/^\s+|\s+$/g, '');
-            
-            // 如果代码块没有指定语言，尝试自动检测
-            if (!language) {
-              // 根据内容特征自动检测语言
-              if (codeContent.includes('pip') || codeContent.includes('python') || codeContent.includes('pyenv')) {
-                language = 'bash';
-              } else if (codeContent.includes('import') || codeContent.includes('def ') || codeContent.includes('class ')) {
-                language = 'python';
-              } else if (codeContent.includes('npm') || codeContent.includes('yarn')) {
-                language = 'bash';
-              } else if (codeContent.includes('git')) {
-                language = 'bash';
-              } else {
-                language = 'text'; // 默认使用text
-              }
-            }
-            
-            // 块级代码
-            return (
-              <div style={{ position: 'relative' }}>
-                <button
-                  className="copy-btn"
-                  onClick={e => handleCopy(codeContent, e)}
-                  type="button"
-                >
-                  复制
-                </button>
-                <SyntaxHighlighter
-                  style={tomorrow}
-                  language={language}
-                  PreTag="div"
-                  customStyle={{
-                    margin: 0,
-                    borderRadius: '8px',
-                    fontSize: '0.9em',
-                    padding: '16px',
-                    lineHeight: '1.5'
-                  }}
-                  showLineNumbers={false}
-                  wrapLines={true}
-                  {...props}
-                >
-                  {codeContent}
-                </SyntaxHighlighter>
-              </div>
-            );
-          }
-        }}
-      />
-      
+      <div key={contentVersion}>
+      {renderedMarkdown}
+      </div>
+
       {/* 图片查看模态框 */}
       {selectedImage && (
         <div

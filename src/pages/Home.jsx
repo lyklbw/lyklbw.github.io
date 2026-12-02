@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import BlogSection from '../components/BlogSection';
+import TravelSection from '../components/TravelSection';
 
 
 
@@ -10,7 +12,7 @@ const educations = [
     school: '华中科技大学',
     degree: '工学学士',
     major: '通信工程',
-    period: '2022- 2025',
+    period: '2022 - 2025',
     location: '武汉 中国',
     en: {
       school: 'Huazhong University of Science and Technology',
@@ -40,8 +42,8 @@ const educations = [
     school: '罗切斯特理工学院',
     degree: 'PhD Student',
     major: 'Computing Information and Science',
-    period: '2025 - 2026',
-    location: '圣塔芭芭拉 美国',
+    period: '2026 - ?',
+    location: '罗切斯特 美国',
     en: {
       school: 'Rochester Institute of Technology',
       degree: 'PhD Student',
@@ -52,17 +54,118 @@ const educations = [
   }
 ];
 
-const blogs = [
+// 科研与访学：title 机构 | period 时间；sub 身份/导师 | meta 研究方向；pub 可选论文
+const researches = [
+  {
+    img: '/images/site/hkust_gz.png',
+    alt: 'HKUST(GZ)',
+    zh: {
+      title: '香港科技大学（广州）',
+      sub: '王旭东教授指导',
+      period: '2025.7 - 2025.9',
+      meta: '联邦学习',
+    },
+    en: {
+      title: 'The Hong Kong University of Science and Technology (Guangzhou)',
+      sub: 'Supervised by Prof. Xudong Wang',
+      period: 'Jul. 2025 - Sep. 2025',
+      meta: 'Federated Learning',
+    },
+  },
+  {
+    img: '/images/site/eic.png',
+    alt: 'HUST EIC',
+    zh: {
+      title: '华中科技大学电信学院',
+      sub: '王巍教授指导',
+      period: '2024.4 - 2025.3',
+      meta: '无线室内定位',
+    },
+    en: {
+      title: 'School of Electronic Information and Communications, HUST',
+      sub: 'Supervised by Prof. Wei Wang',
+      period: 'Apr. 2024 - Mar. 2025',
+      meta: 'Wireless Indoor Positioning',
+    },
+  },
+  {
+    img: '/images/site/eic.png',
+    alt: 'HUST EIC',
+    zh: {
+      title: '国家多光谱信息处理重点实验室',
+      sub: '朱冬教授指导',
+      period: '2025.1 - 至今',
+      meta: '信号处理',
+    },
+    en: {
+      title: 'National Key Laboratory of Science and Technology on Multi-Spectral Information Processing, EIC HUST',
+      sub: 'Supervised by Prof. Dong Zhu',
+      period: 'Jan. 2025 - Present',
+      meta: 'Signal Processing',
+    },
+    pub: {
+      url: 'https://arxiv.org/abs/2604.01531',
+      title: 'A Conditional Denoising Diffusion Probabilistic Model for RFI Mitigation in Synthetic Aperture Interferometric Radiometer',
+    },
+  },
 ];
+
+const activities = [
+  {
+    img: '/images/site/rugby.png',
+    alt: 'Rugby',
+    zh: {
+      title: '学生英式橄榄球运动员',
+      sub: '2023、2024湖北省橄榄球锦标赛冠军',
+      period: '2023.7 - 2025.2',
+    },
+    en: {
+      title: 'Student Rugby Athlete',
+      sub: 'Champion of the 2023 and 2024 Hubei Provincial Rugby Tournaments',
+      period: '2023.7 - 2025.2',
+    },
+  },
+];
+
+// 紧凑卡片：第一行 标题 | 时间；第二行 副标题 | 灰色补充信息；可选第三行
+function Entry({ img, alt, title, period, sub, meta, children }) {
+  return (
+    <div className="entry-item">
+      <img src={img} alt={alt} className="entry-logo" />
+      <div className="entry-body">
+        <div className="entry-row">
+          <span className="entry-title">{title}</span>
+          {period && <span className="entry-meta">{period}</span>}
+        </div>
+        {(sub || meta) && (
+          <div className="entry-row">
+            <span className="entry-sub">{sub}</span>
+            {meta && <span className="entry-meta">{meta}</span>}
+          </div>
+        )}
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const { t, i18n } = useTranslation();
   const isZh = i18n.language === 'zh';
+  const location = useLocation();
+
+  // 支持 /#blog 这类锚点：每次导航（含重复点击顶部 Blog）都滚动到对应区块
+  useEffect(() => {
+    if (!location.hash) return;
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [location.key, location.hash]);
+
   return (
     <div className="card" style={{ textAlign: 'center' }}>
       <div className="profile-row">
-        <img src="/images/site/profile_pic.jpg" alt="avatar" className="avatar-img" style={{ width: 150, height: 150, borderRadius: 6, objectFit: 'cover', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', marginLeft: '2vw' }} />
-        <div style={{ textAlign: 'left' }}>
+        <img src="/images/site/profile_pic.jpg" alt="avatar" className="avatar-img" style={{ width: 150, height: 150, borderRadius: 6, objectFit: 'cover', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }} />
+        <div className="profile-text">
           <h1 style={{ margin: '12px 0 8px 0' }} data-section="name">{isZh ? t('name_zh') : t('name_en')}</h1>
           <p style={{ fontSize: '1.1em', margin: '8px 0 16px 0' }}>
             {t('intro').split(/\\n|\n/).map((line, idx, arr) => (
@@ -73,9 +176,9 @@ export default function Home() {
             ))}
           </p>
           <div style={{ margin: '16px 0' }}>
-            <a 
-              href="mailto:lyklbw@gmail.com" 
-              target="_blank" 
+            <a
+              href="mailto:lyklbw@gmail.com"
+              target="_blank"
               rel="noopener noreferrer"
               style={{
                 padding: '6px 12px',
@@ -96,9 +199,9 @@ export default function Home() {
               {t('email')}
             </a>
             <span style={{ margin: '0 8px' }}>|</span>
-            <a 
-              href="https://github.com/lyklbw" 
-              target="_blank" 
+            <a
+              href="https://github.com/lyklbw"
+              target="_blank"
               rel="noopener noreferrer"
               style={{
                 padding: '6px 12px',
@@ -121,195 +224,58 @@ export default function Home() {
           </div>
         </div>
       </div>
+
       {/* 教育经历板块 */}
       <h2 className="section-title" data-section="education">{isZh ? '教育经历' : 'Education'}</h2>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center', marginBottom: 24 }}>
-        {educations.map((edu, idx) => (
-          <div key={idx} style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            background: '#fff', 
-            borderRadius: 8, 
-            boxShadow: '0 1px 4px rgba(0,0,0,0.04)', 
-            padding: '16px', 
-            width: '100%', 
-            maxWidth: '100%',
-            boxSizing: 'border-box'
-          }}>
-            <img src={edu.img} alt={isZh ? edu.school : edu.en.school} style={{ 
-              width: '78px', 
-              height: '78px', 
-              objectFit: 'contain', 
-              marginRight: '20px', 
-              background: '#f5f5f5', 
-              borderRadius: 8,
-              flexShrink: 0
-            }} />
-            <div style={{ textAlign: 'left', flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 'bold', fontSize: '18px', wordBreak: 'break-word' }}>{isZh ? edu.school : edu.en.school}</div>
-              <div style={{ fontSize: '15px', margin: '2px 0', wordBreak: 'break-word' }}>{isZh ? edu.degree : edu.en.degree} · {isZh ? edu.major : edu.en.major}</div>
-              <div style={{ color: '#888', fontSize: '14px' }}>{isZh ? edu.period : edu.en.period}</div>
-              <div style={{ color: '#888', fontSize: '14px' }}>{isZh ? edu.location : edu.en.location}</div>
-            </div>
-          </div>
-        ))}
+      <div className="entry-list">
+        {educations.map((edu, idx) => {
+          const e = isZh ? edu : edu.en;
+          return (
+            <Entry
+              key={idx}
+              img={edu.img}
+              alt={e.school}
+              title={e.school}
+              period={e.period}
+              sub={`${e.degree} · ${e.major}`}
+              meta={e.location}
+            />
+          );
+        })}
       </div>
+
       {/* Research & Visiting 板块 */}
       <h2 className="section-title" data-section="research">{isZh ? '科研与访学' : 'Research & Visiting'}</h2>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center', marginBottom: 24 }}>
-        <div style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          background: '#fff', 
-          borderRadius: 8, 
-          boxShadow: '0 1px 4px rgba(0,0,0,0.04)', 
-          padding: '16px', 
-          width: '100%', 
-          maxWidth: '100%',
-          boxSizing: 'border-box'
-        }}>
-          <img src="/images/site/hkust_gz.png" alt="HKUST(GZ)" style={{ 
-            width: '78px', 
-            height: '78px', 
-            objectFit: 'contain', 
-            marginRight: '20px', 
-            background: '#f5f5f5', 
-            borderRadius: 8,
-            flexShrink: 0
-          }} />
-          <div style={{ textAlign: 'left', flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 'bold', fontSize: '18px', wordBreak: 'break-word' }}>{isZh ? '香港科技大学（广州）' : 'The Hong Kong University of Science and Technology (Guangzhou)'}</div>
-            <div style={{ fontSize: '15px', margin: '2px 0', wordBreak: 'break-word' }}>{isZh ? '研究助理 王旭东教授指导' : 'Research Assistant, supervised by Prof. Xudong Wang'}</div>
-            <div style={{ color: '#888', fontSize: '14px' }}>{isZh ? '2025.7 - 2025.9' : 'Jul. 2025 - Sep. 2025'}</div>
-            <div style={{ color: '#888', fontSize: '14px' }}>{isZh ? '研究方向：联邦学习' : 'Research Field: Federated Learning'}</div>
-          </div>
-        </div>
-        <div style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          background: '#fff', 
-          borderRadius: 8, 
-          boxShadow: '0 1px 4px rgba(0,0,0,0.04)', 
-          padding: '16px', 
-          width: '100%', 
-          maxWidth: '100%',
-          boxSizing: 'border-box'
-        }}>
-          <img src="/images/site/eic.png" alt="HUST EIC" style={{ 
-            width: '78px', 
-            height: '78px', 
-            objectFit: 'contain', 
-            marginRight: '20px', 
-            background: '#f5f5f5', 
-            borderRadius: 8,
-            flexShrink: 0
-          }} />
-          <div style={{ textAlign: 'left', flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 'bold', fontSize: '18px', wordBreak: 'break-word' }}>{isZh ? '华中科技大学电信学院' : 'School of Electronic Information and Communications, HUST'}</div>
-            <div style={{ fontSize: '15px', margin: '2px 0', wordBreak: 'break-word' }}>{isZh ? '本科研究员 王巍教授指导' : 'Undergraduate Researcher, supervised by Prof. Wei Wang'}</div>
-            <div style={{ color: '#888', fontSize: '14px' }}>{isZh ? '2024.4-2025.3' : 'Apr. 2024 - Mar. 2025'}</div>
-            <div style={{ color: '#888', fontSize: '14px' }}>{isZh ? '研究方向：无线室内定位' : 'Research: Wireless Indoor Positioning'}</div>
-          </div>
-        </div>
-               <div style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          background: '#fff', 
-          borderRadius: 8, 
-          boxShadow: '0 1px 4px rgba(0,0,0,0.04)', 
-          padding: '16px', 
-          width: '100%', 
-          maxWidth: '100%',
-          boxSizing: 'border-box'
-        }}>
-          <img src="/images/site/eic.png" alt="HUST EIC" style={{ 
-            width: '78px', 
-            height: '78px', 
-            objectFit: 'contain', 
-            marginRight: '20px', 
-            background: '#f5f5f5', 
-            borderRadius: 8,
-            flexShrink: 0
-          }} />
-          <div style={{ textAlign: 'left', flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 'bold', fontSize: '18px', wordBreak: 'break-word' }}>{isZh ? '国家多光谱信息处理重点实验室' : 'National Key Laboratory of Science and Technology on Multi-Spectral Information Processing, EIC HUST'}</div>
-            <div style={{ fontSize: '15px', margin: '2px 0', wordBreak: 'break-word' }}>{isZh ? '本科研究员 朱冬教授指导' : 'Undergraduate Researcher, supervised by Prof. Dong Zhu'}</div>
-            <div style={{ color: '#888', fontSize: '14px' }}>{isZh ? '2025.1-present' : 'Jan. 2025 - Present'}</div>
-            <div style={{ color: '#888', fontSize: '14px' }}>{isZh ? '研究方向：机器学习，信号处理' : 'Research: Machine Learning, Signal Processing'}</div>
-            <div style={{ color: '#888', fontSize: '14px' }}>
-              {isZh ? '出版：' : 'Publication: '}
-              <a href="https://arxiv.org/abs/2604.01531" target="_blank" rel="noopener noreferrer">
-                A Conditional Denoising Diffusion Probabilistic Model for RFI Mitigation in Synthetic Aperture Interferometric Radiometer
-              </a>
-            </div>
-          </div>
-        </div>
+      <div className="entry-list">
+        {researches.map((r, idx) => {
+          const e = isZh ? r.zh : r.en;
+          return (
+            <Entry key={idx} img={r.img} alt={r.alt} title={e.title} period={e.period} sub={e.sub} meta={e.meta}>
+              {r.pub && (
+                <div className="entry-note">
+                  {isZh ? '论文：' : 'Publication: '}
+                  <a href={r.pub.url} target="_blank" rel="noopener noreferrer">{r.pub.title}</a>
+                </div>
+              )}
+            </Entry>
+          );
+        })}
       </div>
-      
-      
+
+      {/* 博客板块（取代原来单独的博客列表页） */}
+      <BlogSection isZh={isZh} />
 
       {/* 其他活动板块 */}
       <h2 className="section-title" data-section="activity">{isZh ? '其他活动' : 'Other Activities'}</h2>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center', marginBottom: 24 }}>
-        <div style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          background: '#fff', 
-          borderRadius: 8, 
-          boxShadow: '0 1px 4px rgba(0,0,0,0.04)', 
-          padding: '16px', 
-          width: '100%', 
-          maxWidth: '100%',
-          boxSizing: 'border-box'
-        }}>
-          <img src="/images/site/rugby.png" alt="Rugby" style={{ 
-            width: '90px', 
-            height: '90px', 
-            objectFit: 'contain', 
-            marginRight: '20px', 
-            background: '#f5f5f5', 
-            borderRadius: 8,
-            flexShrink: 0
-          }} />
-          <div style={{ textAlign: 'left', flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 'bold', fontSize: '18px', wordBreak: 'break-word' }}>{isZh ? '英式橄榄球运动员' : 'Rugby Player'}</div>
-            <div style={{ fontSize: '15px', margin: '2px 0', wordBreak: 'break-word' }}>{isZh ? '2023、2024湖北省橄榄球锦标赛冠军' : 'Champion of the 2023 and 2024 Hubei Provincial Rugby Championships'}</div>
-            <div style={{ color: '#888', fontSize: '14px' }}>{isZh ? '2023.7-2025.2' : '2023.7-2025.2'}</div>
-          </div>
-        </div>
+      <div className="entry-list">
+        {activities.map((a, idx) => {
+          const e = isZh ? a.zh : a.en;
+          return <Entry key={idx} img={a.img} alt={a.alt} title={e.title} period={e.period} sub={e.sub} />;
+        })}
       </div>
 
-      {/* 精选博客区块 */}
-      {/* <div style={{ margin: '0 0 24px 0' }}>
-        <h2 className="section-title">{isZh ? '最近博客' : 'Featured Blogs'}</h2>
-        <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center', margin: '20px 0 0 0' }}>
-          {blogs.filter(b => b.featured).map(blog => (
-            <li key={blog.slug} style={{ width: '100%', textAlign: 'center' }}>
-              <Link 
-                to={`/blog/${blog.category}/${blog.slug}`}
-                style={{
-                  textDecoration: 'none',
-                  color: '#5F4B3B',
-                  fontWeight: 'bold',
-                  padding: '6px 12px',
-                  borderRadius: 6,
-                  backgroundColor: '#FAF3DD',
-                  transition: 'all 0.2s',
-                  display: 'inline-block'
-                }}
-                onMouseEnter={(e) => {
-                  e.target.style.backgroundColor = '#FFE4B5';
-                }}
-                onMouseLeave={(e) => {
-                  e.target.style.backgroundColor = '#FAF3DD';
-                }}
-              >
-                {isZh ? blog.title.zh : blog.title.en}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div> */}
+      {/* 旅行照片地图（Something Interesting）；没有照片时不显示 */}
+      <TravelSection isZh={isZh} />
     </div>
   );
-} 
+}

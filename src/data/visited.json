@@ -1,0 +1,372 @@
+{
+  "places": [
+    {
+      "name": {
+        "en": "Jiangmen, Guangdong, China",
+        "zh": "中国 广东 江门"
+      },
+      "lat": 22.6,
+      "lng": 113.1
+    },
+    {
+      "name": {
+        "en": "Xiamen, Fujian, China",
+        "zh": "中国 福建 厦门"
+      },
+      "lat": 24.5,
+      "lng": 118.1
+    },
+    {
+      "name": {
+        "en": "Hainan, China",
+        "zh": "中国 海南"
+      },
+      "lat": 19.2,
+      "lng": 109.6
+    },
+    {
+      "name": {
+        "en": "Chengdu, Sichuan, China",
+        "zh": "中国 四川 成都"
+      },
+      "lat": 30.7,
+      "lng": 104.1
+    },
+    {
+      "name": {
+        "en": "Guangdong, China",
+        "zh": "中国 广东"
+      },
+      "lat": 23.1,
+      "lng": 113.3
+    },
+    {
+      "name": {
+        "en": "Beijing, China",
+        "zh": "中国 北京"
+      },
+      "lat": 39.9,
+      "lng": 116.4
+    },
+    {
+      "name": {
+        "en": "Kunming, Yunnan, China",
+        "zh": "中国 云南 昆明"
+      },
+      "lat": 25,
+      "lng": 102.7
+    },
+    {
+      "name": {
+        "en": "Shanghai, China",
+        "zh": "中国 上海"
+      },
+      "lat": 31.2,
+      "lng": 121.5
+    },
+    {
+      "name": {
+        "en": "Hong Kong, China",
+        "zh": "中国 香港"
+      },
+      "lat": 22.3,
+      "lng": 114.2
+    },
+    {
+      "name": {
+        "en": "Taiwan",
+        "zh": "台湾"
+      },
+      "lat": 23.7,
+      "lng": 121
+    },
+    {
+      "name": {
+        "en": "New York City, United States",
+        "zh": "美国 纽约"
+      },
+      "lat": 40.7,
+      "lng": -74
+    },
+    {
+      "name": {
+        "en": "Cachuma Lake, California, United States",
+        "zh": "美国 加利福尼亚州 卡丘马湖"
+      },
+      "lat": 34.6,
+      "lng": -119.9
+    },
+    {
+      "name": {
+        "en": "Irvine, California, United States",
+        "zh": "美国 加利福尼亚州 尔湾"
+      },
+      "lat": 33.7,
+      "lng": -117.8
+    },
+    {
+      "name": {
+        "en": "Laguna Beach, California, United States",
+        "zh": "美国 加利福尼亚州 拉古纳海滩"
+      },
+      "lat": 33.5,
+      "lng": -117.8
+    },
+    {
+      "name": {
+        "en": "San Diego, California, United States",
+        "zh": "美国 加利福尼亚州 圣迭戈"
+      },
+      "lat": 32.7,
+      "lng": -117.2
+    },
+    {
+      "name": {
+        "en": "Seattle, Washington, United States",
+        "zh": "美国 华盛顿州 西雅图"
+      },
+      "lat": 47.6,
+      "lng": -122.3
+    },
+    {
+      "name": {
+        "en": "Rochester, New York, United States",
+        "zh": "美国 纽约州 罗切斯特"
+      },
+      "lat": 43.2,
+      "lng": -77.6
+    },
+    {
+      "name": {
+        "en": "Sequoia National Forest, California, United States",
+        "zh": "美国 加利福尼亚州 红杉国家森林"
+      },
+      "lat": 35.9,
+      "lng": -118.4
+    },
+    {
+      "name": {
+        "en": "Seoul, South Korea",
+        "zh": "韩国 首尔"
+      },
+      "lat": 37.6,
+      "lng": 127
+    },
+    {
+      "name": {
+        "en": "Berkeley, California, United States",
+        "zh": "美国 加利福尼亚州 伯克利"
+      },
+      "lat": 37.9,
+      "lng": -122.3
+    },
+    {
+      "name": {
+        "en": "San Francisco, California, United States",
+        "zh": "美国 加利福尼亚州 三藩市"
+      },
+      "lat": 37.8,
+      "lng": -122.4
+    },
+    {
+      "name": {
+        "en": "Malibu, California, United States",
+        "zh": "美国 加利福尼亚州 马里布"
+      },
+      "lat": 34,
+      "lng": -118.8
+    },
+    {
+      "name": {
+        "en": "Elephant Seal Vista Point, San Simeon, California, United States",
+        "zh": "美国 加利福尼亚州 圣西米恩 象海豹观景点"
+      },
+      "lat": 35.7,
+      "lng": -121.3
+    },
+    {
+      "name": {
+        "en": "Big Sur, California, United States",
+        "zh": "美国 加利福尼亚州 大瑟尔"
+      },
+      "lat": 36.3,
+      "lng": -121.8
+    },
+    {
+      "name": {
+        "en": "Los Angeles, California, United States",
+        "zh": "美国 加利福尼亚州 洛杉矶"
+      },
+      "lat": 34.1,
+      "lng": -118.2
+    },
+    {
+      "name": {
+        "en": "Oakhurst, California, United States",
+        "zh": "美国 加利福尼亚州 奥克赫斯特"
+      },
+      "lat": 37.3,
+      "lng": -119.6
+    },
+    {
+      "name": {
+        "en": "Yosemite National Park, California, United States",
+        "zh": "美国 加利福尼亚州 优胜美地国家公园"
+      },
+      "lat": 37.7,
+      "lng": -119.6
+    },
+    {
+      "name": {
+        "en": "Stanford University, California, United States",
+        "zh": "美国 加利福尼亚州 斯坦福大学"
+      },
+      "lat": 37.4,
+      "lng": -122.2
+    },
+    {
+      "name": {
+        "en": "Cupertino, California, United States",
+        "zh": "美国 加利福尼亚州 库比蒂诺"
+      },
+      "lat": 37.3,
+      "lng": -122
+    },
+    {
+      "name": {
+        "en": "Morro Bay, California, United States",
+        "zh": "美国 加利福尼亚州 莫罗贝"
+      },
+      "lat": 35.4,
+      "lng": -120.8
+    },
+    {
+      "name": {
+        "en": "Santa Maria, California, United States",
+        "zh": "美国 加利福尼亚州 圣玛丽亚"
+      },
+      "lat": 35,
+      "lng": -120.4
+    },
+    {
+      "name": {
+        "en": "Oxnard, California, United States",
+        "zh": "美国 加利福尼亚州 奥克斯纳德"
+      },
+      "lat": 34.2,
+      "lng": -119.2
+    },
+    {
+      "name": {
+        "en": "Carpinteria, California, United States",
+        "zh": "美国 加利福尼亚州 卡平特里亚"
+      },
+      "lat": 34.4,
+      "lng": -119.5
+    },
+    {
+      "name": {
+        "en": "Solvang, California, United States",
+        "zh": "美国 加利福尼亚州 索尔万"
+      },
+      "lat": 34.6,
+      "lng": -120.1
+    },
+    {
+      "name": {
+        "en": "Jiuzhaigou, Sichuan, China",
+        "zh": "中国 四川 九寨沟"
+      },
+      "lat": 33.3,
+      "lng": 103.9
+    },
+    {
+      "name": {
+        "en": "Mount Emei, Sichuan, China",
+        "zh": "中国 四川 峨眉山"
+      },
+      "lat": 29.5,
+      "lng": 103.3
+    },
+    {
+      "name": {
+        "en": "Leshan, Sichuan, China",
+        "zh": "中国 四川 乐山"
+      },
+      "lat": 29.6,
+      "lng": 103.8
+    },
+    {
+      "name": {
+        "en": "Dali, Yunnan, China",
+        "zh": "中国 云南 大理"
+      },
+      "lat": 25.6,
+      "lng": 100.2
+    },
+    {
+      "name": {
+        "en": "Guiyang, Guizhou, China",
+        "zh": "中国 贵州 贵阳"
+      },
+      "lat": 26.6,
+      "lng": 106.6
+    },
+    {
+      "name": {
+        "en": "Anshun, Guizhou, China",
+        "zh": "中国 贵州 安顺"
+      },
+      "lat": 26.3,
+      "lng": 105.9
+    },
+    {
+      "name": {
+        "en": "Xingyi, Guizhou, China",
+        "zh": "中国 贵州 兴义"
+      },
+      "lat": 25.1,
+      "lng": 104.9
+    },
+    {
+      "name": {
+        "en": "Huaihua, Hunan, China",
+        "zh": "中国 湖南 怀化"
+      },
+      "lat": 27.6,
+      "lng": 110
+    },
+    {
+      "name": {
+        "en": "Yueyang, Hunan, China",
+        "zh": "中国 湖南 岳阳"
+      },
+      "lat": 29.4,
+      "lng": 113.1
+    },
+    {
+      "name": {
+        "en": "Changsha, Hunan, China",
+        "zh": "中国 湖南 长沙"
+      },
+      "lat": 28.2,
+      "lng": 112.9
+    },
+    {
+      "name": {
+        "en": "Zhuzhou, Hunan, China",
+        "zh": "中国 湖南 株洲"
+      },
+      "lat": 27.8,
+      "lng": 113.1
+    },
+    {
+      "name": {
+        "en": "Zhuhai, Guangdong, China",
+        "zh": "中国 广东 珠海"
+      },
+      "lat": 22.3,
+      "lng": 113.6
+    }
+  ]
+}

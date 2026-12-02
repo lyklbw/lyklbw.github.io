@@ -129,7 +129,7 @@ Specifically, operating on the symbol estimates $\hat{x}_{ij}$, the LLR is defin
 
 $$L_{ijl} \triangleq \log \left( \frac{\Pr(c_l = 0 | \hat{x}\_{ij})}{\Pr(c_l = 1 | \hat{x}\_{ij})} \right) 
 $$
-Where $\Pr(c_l = b \mid \hat{x}_{ij})$ is the conditional probability that the transmitted bit $c_l$ is $b \in \{0, 1\}$ given the observed symbol $\hat{x}_{ij}$, with $l = 0, \ldots, B - 1$, and $B$ being the number of bits per symbol. Assuming the equalizer eliminates all channel effects and only AWGN remains, the LLR can be well approximated by:
+Where $\Pr(c_l = b \mid \hat{x}\_{ij})$ is the conditional probability that the transmitted bit $c_l$ is $b \in \{0, 1\}$ given the observed symbol $\hat{x}\_{ij}$, with $l = 0, \ldots, B - 1$, and $B$ being the number of bits per symbol. Assuming the equalizer eliminates all channel effects and only AWGN remains, the LLR can be well approximated by:
 $$
 L_{ijl} \approx \frac{1}{\sigma_n^2} \left( \min\_{x \in \mathcal{C}_l^1} \||\hat{x}\_{ij} - x\||_2^2 - \min\_{x \in \mathcal{C}_l^0} \||\hat{x}\_{ij} - x\||_2^2 \right)
 $$

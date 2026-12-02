@@ -3,12 +3,12 @@
   "about": "关于",
   "blog": "博客",
   "contact": "联系",
-  "intro": "中国 湖南 长沙\n 研究领域：联邦学习、信号处理",
+  "intro": "中国 湖南 长沙\n研究领域：数据保护、机器学习",
   "blog_categories": "博客",
-  "switch_language": "English",
+  "switch_language": "English Version",
+  "last_updated": "最后更新：",
   "email": "邮箱",
   "github": "GitHub",
   "name_en": "Yuankai Luo",
-  "name_zh": "罗源凯",
-  "visitor_map": "访客地图"
+  "name_zh": "罗源凯"
 }

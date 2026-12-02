@@ -1,10 +1,9 @@
 import React, { useMemo } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Home from './pages/Home';
-import BlogList from './pages/BlogList';
 import BlogPost from './pages/BlogPost';
-import VisitorMap from './components/VisitorMap';
+import { formatDate } from './lib/blogs';
 import './styles/global.css';
 
 const blogMarkdownFiles = import.meta.glob('./blogs/**/*.md');
@@ -49,12 +48,13 @@ function App() {
         <div>
           <Link to="/">{t('home')}</Link>
           <span style={{ margin: '0 12px' }}>|</span>
-          <Link to="/blog">{t('blog')}</Link>
+          <Link to={{ pathname: '/', hash: '#blog' }}>{t('blog')}</Link>
         </div>
       </nav>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/blog" element={<BlogList />} />
+        {/* 博客列表已并入首页；旧的 /blog 链接跳到首页博客区块 */}
+        <Route path="/blog" element={<Navigate to={{ pathname: '/', hash: '#blog' }} replace />} />
         <Route path="/blog/:category/:slug" element={<BlogPost />} />
       </Routes>
       <footer style={{ width: '100%', textAlign: 'center', margin: '24px 0 16px 0', fontFamily: 'Times New Roman, Times, serif', fontStyle: 'italic', fontSize: 18, color: '#5F4B3B', zIndex: 1, position: 'relative' }}>
@@ -84,7 +84,9 @@ function App() {
         </div>
         stay hungry, stay foolish <br />
         日拱一卒，功不唐捐
-        <VisitorMap />
+        <div className="site-updated">
+          {t('last_updated')}{formatDate(__SITE_UPDATED__, i18n.language === 'zh')}
+        </div>
       </footer>
     </div>
   );

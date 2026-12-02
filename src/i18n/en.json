@@ -3,12 +3,12 @@
   "about": "About",
   "blog": "Blog",
   "contact": "Contact",
-  "intro": "Changsha, Hunan, China\nResearch Interests: Federated Learning, Signal Processing",
+  "intro": "Changsha, Hunan, China\nResearch Interests: Data Protection, Machine Learning",
   "blog_categories": "Blog",
-  "switch_language": "中文",
+  "switch_language": "Chinese Version",
+  "last_updated": "Last updated: ",
   "email": "Email",
   "github": "GitHub",
   "name_en": "Yuankai Luo",
-  "name_zh": "罗源凯",
-  "visitor_map": "Visitors"
+  "name_zh": "罗源凯"
 }

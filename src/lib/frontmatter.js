@@ -1,5 +1,5 @@
 // 极简 frontmatter 解析：只支持文件开头的 `--- ... ---` 块和 `key: value` 平铺字段。
-// 浏览器端（BlogList/BlogPost）与 Node 端（vite.config.js 生成私有索引）共用这一份。
+// lib/blogs.js（文章列表）与 BlogPost（文章页）共用这一份。
 
 export function parseFrontmatter(raw) {
   const text = typeof raw === 'string' ? raw : '';

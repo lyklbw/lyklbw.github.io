@@ -1121,3 +1121,15 @@ nav a:hover, a:hover {
     flex-basis: 100% !important;
   }
 }
+/* 文章页左上角：返回主页 */
+.blog-post .post-back {
+  display: inline-block;
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: normal;
+  color: #8a7a6c;
+  text-decoration: none !important;
+}
+.blog-post .post-back:hover {
+  color: #5F4B3B;
+}

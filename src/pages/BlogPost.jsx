@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useMemo, useState, useRef, useCallback } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ReactMarkdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
@@ -19,7 +19,10 @@ function loadMathJax() {
   if (mathJaxReady) return mathJaxReady;
   mathJaxReady = new Promise((resolve, reject) => {
     window.MathJax = {
+      // \boldsymbol 不在默认扩展和自动加载列表里，不显式加载就会显示成红色的原始命令
+      loader: { load: ['[tex]/boldsymbol'] },
       tex: {
+        packages: { '[+]': ['boldsymbol'] },
         inlineMath: [['$', '$']],
         displayMath: [['$$', '$$']],
       },
@@ -433,6 +436,10 @@ export default function BlogPost() {
 
   return (
     <div className="blog-post" ref={blogContentRef}>
+      {/* 顶部导航已去掉：文章页留一个回主页博客区块的链接 */}
+      <Link to={{ pathname: '/', hash: '#blog' }} className="post-back">
+        {i18n.language === 'zh' ? '← 返回主页' : '← Home'}
+      </Link>
       {/* 文章开头的分类标签（首页列表不显示分类） */}
       {categoryLabel && (
         <div className="post-tags">

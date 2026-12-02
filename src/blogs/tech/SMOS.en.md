@@ -48,7 +48,7 @@ After opening this notebook in VS Code, select the **Python (RFI)** kernel in th
 ### 1.1 Signal Reception
 The MIRAS instrument of the SMOS mission consists of three deployable arms connected to a central hub. For SMOS, the hub is 1.3 m in diameter, and with the three arms deployed the whole instrument is about 8 m across. The arms are evenly spaced, 120° apart. Each arm consists of three segments, and each segment carries six L-band radiometers. The 18 radiometers on each arm are complemented by another 4 radiometers in the central hub, giving 66 radiometers in total: 12 in the hub and 54 on the arms. Because of their design, these radiometers are called Lightweight Cost-Effective Front-ends (LICEF) (each LICEF antenna element is a dual-polarized patch antenna). In addition, three Noise Injection Radiometers (NIR) are placed in the central hub. The NIRs are included to complete the calibration concept: an NIR measures the absolute antenna temperature by noise injection (i.e., the zero-baseline visibility, which corresponds to the average brightness temperature of the scene) and serves as the reference for the amplitude calibration of the whole system. Each NIR consists of one dual-polarized antenna and two LICEF receivers, one for **H polarization** and one for **V polarization** (noise injection is how each channel performs its measurement; it does not occupy a separate channel). MIRAS therefore contains 69 antennas in total (66 LICEFs and 3 NIRs) and 72 receivers (66 LICEFs plus 6 for the NIRs). This also explains why the L1A array data has dimension 2556 x 2 (the 72 receivers are correlated pairwise, giving 72×71/2 = 2556 complex correlations, with one column each for the real and imaginary parts), and why the NIR data is 12 x 1. In single-polarization processing, each NIR keeps only the receiver of the corresponding polarization, so 3 of the 72 receivers are removed and a 69×69 visibility matrix is obtained (see `convert_visib_full` in `src/pre_data_process.py`).
 
-![Figure 1: Schematic of the SMOS MIRAS instrument](/images/blog/smos/fig1.png)
+<img src="/images/blog/smos/fig1.png" alt="Figure 1: Schematic of the SMOS MIRAS instrument" width="420" />
 
 An interferometer does not measure the electric field strength. It measures the correlation between the signals of each pair of antennas. This introduces the concept of a baseline: a baseline is the displacement vector between two antennas. Specifically, the 2-D baseline $(u, v)$ is defined as: $$u_{ij} = \frac{x_i - x_j}{\lambda}, \quad v_{ij} = \frac{y_i - y_j}{\lambda}$$
 
@@ -56,7 +56,7 @@ The denominator here acts as a normalization.
 
 The equivalent interferometric aperture (baseline map) of the Y-shaped array is:
 
-![Figure 2: Baseline map of the SMOS MIRAS instrument (distribution of sampling points on the (u,v) plane)](/images/blog/smos/fig2.png)
+<img src="/images/blog/smos/fig2.png" alt="Figure 2: Baseline map of the SMOS MIRAS instrument (distribution of sampling points on the (u,v) plane)" width="420" />
 
 A question: when the signals received by two antennas are correlated with time averaging, what is the physical meaning of the result?
 Here we build a mathematical model and prove its physical meaning (how the correlation leads to frequency-domain features):

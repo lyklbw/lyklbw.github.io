@@ -50,9 +50,9 @@ export default function TravelSection({ isZh }) {
         </p>
         <p className="travel-thanks">
           {isZh ? (
-            <>感谢 <a href="https://hanzhou.dev/" target="_blank" rel="noopener noreferrer">Han Zhou</a> 的灵感。</>
+            <>感谢我的挚友 <a href="https://hanzhou.dev/" target="_blank" rel="noopener noreferrer">Han Zhou</a> 带来的灵感。</>
           ) : (
-            <>Thanks to <a href="https://hanzhou.dev/" target="_blank" rel="noopener noreferrer">Han Zhou</a>&rsquo;s inspiration.</>
+            <>Thanks to my dear friend <a href="https://hanzhou.dev/" target="_blank" rel="noopener noreferrer">Han Zhou</a> for the inspiration.</>
           )}
         </p>
       </div>

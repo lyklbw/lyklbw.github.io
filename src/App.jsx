@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Home from './pages/Home';
 import BlogPost from './pages/BlogPost';
@@ -44,13 +44,6 @@ function App() {
 
   return (
     <div style={{ maxWidth: 'min(800px, 95vw)', margin: '0 auto', padding: '24px 16px' }}>
-      <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
-        <div>
-          <Link to="/">{t('home')}</Link>
-          <span style={{ margin: '0 12px' }}>|</span>
-          <Link to={{ pathname: '/', hash: '#blog' }}>{t('blog')}</Link>
-        </div>
-      </nav>
       <Routes>
         <Route path="/" element={<Home />} />
         {/* 博客列表已并入首页；旧的 /blog 链接跳到首页博客区块 */}

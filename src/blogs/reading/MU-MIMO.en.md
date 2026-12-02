@@ -181,7 +181,7 @@ $$
 
 * Rayleigh Fading: In a rich scattering environment without a dominant Line-of-Sight (LoS) path, $h_{ij}$ can be modeled as independent zero-mean circularly symmetric complex Gaussian random variables.
 * Rician Fading: If a stable LoS path exists, $\mathbf{H}$ can be modeled as the sum of a constant matrix (LoS component) and a random matrix (Non-LoS/NLoS component): 
-$\mathbf{H} = \sqrt{\frac{K}{K+1}} \mathbf{H}_{\text{LoS}} + \sqrt{\frac{1}{K+1}} \mathbf{H}_{\text{NLoS}}$, where $K$ is the Rician factor.
+$\mathbf{H} = \sqrt{\frac{K}{K+1}} \mathbf{H}\_{\text{LoS}} + \sqrt{\frac{1}{K+1}} \mathbf{H}\_{\text{NLoS}}$, where $K$ is the Rician factor.
 
 4. What is a unitary matrix?
 

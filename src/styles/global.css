@@ -898,6 +898,9 @@ nav a:hover, a:hover {
   font-family: inherit;
   color: #9a8a7c;
 }
+.site-updated-sep {
+  margin: 0 8px;
+}
 
 /* ---- 博客里的交互图（SMOS 笔记图三、图四） ---- */
 .smos-demo {

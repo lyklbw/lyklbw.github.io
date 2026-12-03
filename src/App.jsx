@@ -7,6 +7,7 @@ import { formatDate } from './lib/blogs';
 import './styles/global.css';
 
 const blogMarkdownFiles = import.meta.glob('./blogs/**/*.md');
+const COPYRIGHT_START = 2025;
 
 function App() {
   const { t, i18n } = useTranslation();
@@ -77,7 +78,10 @@ function App() {
         </div>
         stay hungry, stay foolish <br />
         日拱一卒，功不唐捐
+        {/* 版权声明：起始年份是第一篇内容的年份，结束年份跟随构建日期自动更新 */}
         <div className="site-updated">
+          © {COPYRIGHT_START}–{__SITE_UPDATED__.slice(0, 4)} {t('name_en')}
+          <span className="site-updated-sep">·</span>
           {t('last_updated')}{formatDate(__SITE_UPDATED__, i18n.language === 'zh')}
         </div>
       </footer>

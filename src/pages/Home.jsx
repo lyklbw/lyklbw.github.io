@@ -43,7 +43,7 @@ function Bio({ isZh }) {
         My research focuses on data privacy, with a particular emphasis on privacy-preserving machine learning.
       </p>
       <p>
-        I received my B.Eng. in Communication Engineering from the School of Electronic Information and
+        I received my B.Eng. in Telecommunication Engineering from the School of Electronic Information and
         Communications (EIC) at Huazhong University of Science and Technology (HUST) in 2026. During my
         undergraduate studies, I was fortunate to work with Prof. <Ext href={ADVISOR_PAGES.dongZhu}>Dong Zhu</Ext> on
         signal processing for synthetic aperture interferometric radiometers. I was also a research intern at the
@@ -65,7 +65,7 @@ const educations = [
     en: {
       school: 'Huazhong University of Science and Technology',
       degree: 'B.Eng.',
-      major: 'Communication Engineering',
+      major: 'Telecommunication Engineering',
       period: '2022 - 2025',
       location: 'Wuhan China',
     }

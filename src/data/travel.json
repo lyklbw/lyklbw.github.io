@@ -354,21 +354,6 @@
       "exif": "1/30s | f/1.6 | ISO 500 | 5mm"
     },
     {
-      "id": "11a4a45b0989",
-      "src": "/images/travel/11a4a45b0989.jpg",
-      "thumb": "/images/travel/11a4a45b0989_t.jpg",
-      "w": 1068,
-      "h": 1600,
-      "lat": 37.7,
-      "lng": -119.6,
-      "place": {
-        "en": "Yosemite National Park, California, United States",
-        "zh": "美国 加利福尼亚州 优胜美地国家公园"
-      },
-      "date": "2026-04-27",
-      "exif": "1/250s | f/5.6 | ISO 100 | 24mm"
-    },
-    {
       "id": "fd6a82df2a7d",
       "src": "/images/travel/fd6a82df2a7d.jpg",
       "thumb": "/images/travel/fd6a82df2a7d_t.jpg",

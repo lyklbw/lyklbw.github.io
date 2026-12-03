@@ -21,7 +21,7 @@
         "zh": "美国 纽约州 布法罗"
       },
       "date": "2026-11-27",
-      "exif": "1/57s | f/1.8 | ISO 400 | 7mm"
+      "exif": "1/57s | f/1.8 | ISO 400 | 24mm"
     },
     {
       "id": "a5a52c1d7a5c",
@@ -36,7 +36,7 @@
         "zh": "美国 纽约州 布法罗"
       },
       "date": "2026-11-27",
-      "exif": "1/60s | f/2.2 | ISO 250 | 2mm"
+      "exif": "1/60s | f/2.2 | ISO 250 | 20mm"
     },
     {
       "id": "cd81f758ffa4",
@@ -66,7 +66,7 @@
         "zh": "美国 纽约州 罗切斯特"
       },
       "date": "2026-11-22",
-      "exif": "1/80s | f/14 | ISO 100 | 31mm"
+      "exif": "1/80s | f/14 | ISO 100 | 30mm"
     },
     {
       "id": "9cc71714efa7",
@@ -111,7 +111,7 @@
         "zh": "中国 湖南 长沙"
       },
       "date": "2026-09-03",
-      "exif": "1/33s | f/1.8 | ISO 640 | 7mm"
+      "exif": "1/33s | f/1.8 | ISO 640 | 24mm"
     },
     {
       "id": "8f9c38ab7d5e",
@@ -126,7 +126,7 @@
         "zh": "中国 湖南 长沙"
       },
       "date": "2026-08-20",
-      "exif": "1/1086s | f/1.6 | ISO 50 | 5mm"
+      "exif": "1/1086s | f/1.6 | ISO 50 | 26mm"
     },
     {
       "id": "4b247d6cc24b",
@@ -171,7 +171,7 @@
         "zh": "中国 福建 厦门"
       },
       "date": "2026-06-15",
-      "exif": "1/7353s | f/1.8 | ISO 80 | 7mm"
+      "exif": "1/7353s | f/1.8 | ISO 80 | 24mm"
     },
     {
       "id": "f48148c42c48",
@@ -216,7 +216,7 @@
         "zh": "中国 福建 厦门"
       },
       "date": "2026-06-11",
-      "exif": "1/7874s | f/1.8 | ISO 64 | 7mm"
+      "exif": "1/7874s | f/1.8 | ISO 64 | 57mm"
     },
     {
       "id": "314f30f54d43",
@@ -246,7 +246,7 @@
         "zh": "台湾"
       },
       "date": "2026-05-25",
-      "exif": "1/515s | f/1.6 | ISO 50 | 5mm"
+      "exif": "1/515s | f/1.6 | ISO 50 | 36mm"
     },
     {
       "id": "1099237b6ace",
@@ -261,7 +261,22 @@
         "zh": "台湾"
       },
       "date": "2026-05-25",
-      "exif": "1/378s | f/2.4 | ISO 32 | 2mm"
+      "exif": "1/378s | f/2.4 | ISO 32 | 14mm"
+    },
+    {
+      "id": "41550c793a4e",
+      "src": "/images/travel/41550c793a4e.jpg",
+      "thumb": "/images/travel/41550c793a4e_t.jpg",
+      "w": 1200,
+      "h": 1600,
+      "lat": 23.7,
+      "lng": 121,
+      "place": {
+        "en": "Taiwan",
+        "zh": "台湾"
+      },
+      "date": "2026-05-25",
+      "exif": "1/1802s | f/1.6 | ISO 50 | 26mm"
     },
     {
       "id": "1f5c571f941d",
@@ -291,7 +306,7 @@
         "zh": "美国 纽约"
       },
       "date": "2026-05-16",
-      "exif": "1/40s | f/2.4 | ISO 1250 | 2mm"
+      "exif": "1/40s | f/2.4 | ISO 1250 | 20mm"
     },
     {
       "id": "a87f3ee40611",
@@ -306,7 +321,7 @@
         "zh": "美国 纽约"
       },
       "date": "2026-05-12",
-      "exif": "1/1043s | f/2.4 | ISO 32 | 2mm"
+      "exif": "1/1043s | f/2.4 | ISO 32 | 16mm"
     },
     {
       "id": "6edf3c82218e",
@@ -321,7 +336,7 @@
         "zh": "美国 纽约"
       },
       "date": "2026-05-12",
-      "exif": "1/3521s | f/1.6 | ISO 50 | 5mm"
+      "exif": "1/3521s | f/1.6 | ISO 50 | 30mm"
     },
     {
       "id": "ef5d8adc5b4e",
@@ -336,7 +351,7 @@
         "zh": "美国 纽约"
       },
       "date": "2026-05-12",
-      "exif": "1/60s | f/1.6 | ISO 320 | 5mm"
+      "exif": "1/60s | f/1.6 | ISO 320 | 26mm"
     },
     {
       "id": "857fa32ffef6",
@@ -351,7 +366,7 @@
         "zh": "美国 纽约"
       },
       "date": "2026-05-12",
-      "exif": "1/30s | f/1.6 | ISO 500 | 5mm"
+      "exif": "1/30s | f/1.6 | ISO 500 | 33mm"
     },
     {
       "id": "fd6a82df2a7d",
@@ -411,7 +426,7 @@
         "zh": "美国 华盛顿州 西雅图"
       },
       "date": "2026-04-05",
-      "exif": "1/15s | f/1.8 | ISO 4000 | 7mm"
+      "exif": "1/15s | f/1.8 | ISO 4000 | 24mm"
     },
     {
       "id": "2b541d73b1e8",
@@ -426,7 +441,7 @@
         "zh": "台湾"
       },
       "date": "2026-03-22",
-      "exif": "1/14s | f/1.6 | ISO 640 | 5mm"
+      "exif": "1/14s | f/1.6 | ISO 640 | 52mm"
     },
     {
       "id": "0b66e89dd9fb",
@@ -471,7 +486,7 @@
         "zh": "美国 加利福尼亚州 三藩市"
       },
       "date": "2026-03-11",
-      "exif": "1/90s | f/1.6 | ISO 125 | 5mm"
+      "exif": "1/90s | f/1.6 | ISO 125 | 26mm"
     },
     {
       "id": "f83151f9dbc8",
@@ -486,7 +501,22 @@
         "zh": "美国 加利福尼亚州 三藩市"
       },
       "date": "2026-03-11",
-      "exif": "1/2571s | f/1.6 | ISO 50 | 5mm"
+      "exif": "1/2571s | f/1.6 | ISO 50 | 30mm"
+    },
+    {
+      "id": "fe1a8cb5373e",
+      "src": "/images/travel/fe1a8cb5373e.jpg",
+      "thumb": "/images/travel/fe1a8cb5373e_t.jpg",
+      "w": 1600,
+      "h": 1245,
+      "lat": 34.4,
+      "lng": -119.7,
+      "place": {
+        "en": "Santa Barbara, California, United States",
+        "zh": "美国 加利福尼亚州 圣塔芭芭拉"
+      },
+      "date": "2026-03-11",
+      "exif": "1/121s | f/1.6 | ISO 50 | 35mm"
     },
     {
       "id": "da89068a1265",
@@ -501,7 +531,7 @@
         "zh": "美国 加利福尼亚州 洛杉矶"
       },
       "date": "2026-03-08",
-      "exif": "1/2024s | f/1.6 | ISO 50 | 5mm"
+      "exif": "1/2024s | f/1.6 | ISO 50 | 35mm"
     },
     {
       "id": "c43ba7aeee08",
@@ -516,7 +546,7 @@
         "zh": "美国 加利福尼亚州 洛杉矶"
       },
       "date": "2026-02-05",
-      "exif": "1/120s | f/2.4 | ISO 125 | 2mm"
+      "exif": "1/120s | f/2.4 | ISO 125 | 19mm"
     },
     {
       "id": "5419ab19b276",
@@ -561,7 +591,7 @@
         "zh": "韩国 首尔"
       },
       "date": "2025-09-30",
-      "exif": "1/30s | f/2.4 | ISO 1250 | 2mm"
+      "exif": "1/30s | f/2.4 | ISO 1250 | 16mm"
     },
     {
       "id": "c895972314aa",
@@ -576,7 +606,7 @@
         "zh": "美国 加利福尼亚州 洛杉矶"
       },
       "date": "2025-07-14",
-      "exif": "1/652s | f/2.4 | ISO 32 | 2mm"
+      "exif": "1/652s | f/2.4 | ISO 32 | 21mm"
     },
     {
       "id": "853927d5639a",
@@ -621,7 +651,67 @@
         "zh": "中国 北京"
       },
       "date": "2025-01-28",
-      "exif": "1/1000s | f/2 | ISO 200 | 10mm"
+      "exif": "1/1000s | f/2 | ISO 200 | 141mm"
+    },
+    {
+      "id": "18d59a5de101",
+      "src": "/images/travel/18d59a5de101.jpg",
+      "thumb": "/images/travel/18d59a5de101_t.jpg",
+      "w": 1600,
+      "h": 1200,
+      "lat": 31.2,
+      "lng": 121.5,
+      "place": {
+        "en": "Shanghai, China",
+        "zh": "中国 上海"
+      },
+      "date": "2024-09-04",
+      "exif": "1/122s | f/1.6 | ISO 32 | 26mm"
+    },
+    {
+      "id": "a26c9d2b1733",
+      "src": "/images/travel/a26c9d2b1733.jpg",
+      "thumb": "/images/travel/a26c9d2b1733_t.jpg",
+      "w": 1600,
+      "h": 1200,
+      "lat": 23.1,
+      "lng": 113.3,
+      "place": {
+        "en": "Guangzhou, Guangdong, China",
+        "zh": "中国 广东 广州"
+      },
+      "date": "2023-12-19",
+      "exif": "1/289s | f/3 | ISO 50 | 569mm"
+    },
+    {
+      "id": "7b9d457be8dd",
+      "src": "/images/travel/7b9d457be8dd.jpg",
+      "thumb": "/images/travel/7b9d457be8dd_t.jpg",
+      "w": 1600,
+      "h": 1200,
+      "lat": 23.1,
+      "lng": 113.3,
+      "place": {
+        "en": "Guangzhou, Guangdong, China",
+        "zh": "中国 广东 广州"
+      },
+      "date": "2023-11-25",
+      "exif": "1/25s | f/1.9 | ISO 1250 | 46mm"
+    },
+    {
+      "id": "ca6d2ccdbf48",
+      "src": "/images/travel/ca6d2ccdbf48.jpg",
+      "thumb": "/images/travel/ca6d2ccdbf48_t.jpg",
+      "w": 1600,
+      "h": 1200,
+      "lat": 23.1,
+      "lng": 113.3,
+      "place": {
+        "en": "Guangzhou, Guangdong, China",
+        "zh": "中国 广东 广州"
+      },
+      "date": "2023-07-06",
+      "exif": "1/100s | f/1.8 | ISO 160 | 75mm"
     },
     {
       "id": "3f4f9d8fb63d",
@@ -696,7 +786,7 @@
         "zh": "中国 湖北 武汉"
       },
       "date": "",
-      "exif": "1/125s | f/5.6 | ISO 800 | 60mm"
+      "exif": "1/125s | f/5.6 | ISO 800 | 90mm"
     },
     {
       "id": "c32f547a8936",
@@ -787,6 +877,21 @@
       },
       "date": "",
       "exif": "1/60s | f/6.3 | ISO 2000 | 55mm"
+    },
+    {
+      "id": "b3b3edc367f2",
+      "src": "/images/travel/b3b3edc367f2.jpg",
+      "thumb": "/images/travel/b3b3edc367f2_t.jpg",
+      "w": 1600,
+      "h": 1188,
+      "lat": 31.2,
+      "lng": 121.5,
+      "place": {
+        "en": "Shanghai, China",
+        "zh": "中国 上海"
+      },
+      "date": "",
+      "exif": ""
     }
   ],
   "privacy": {

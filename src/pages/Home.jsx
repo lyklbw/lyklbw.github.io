@@ -152,7 +152,7 @@ const researches = [
       meta: 'Signal Processing',
     },
     pub: {
-      url: 'https://arxiv.org/abs/2604.01531',
+      url: 'https://ieeexplore.ieee.org/abstract/document/11494838',
       title: 'A Conditional Denoising Diffusion Probabilistic Model for RFI Mitigation in Synthetic Aperture Interferometric Radiometer',
     },
   },

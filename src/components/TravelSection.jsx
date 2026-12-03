@@ -43,11 +43,6 @@ export default function TravelSection({ isZh }) {
         ) : (
           <div className="travel-map-placeholder" />
         )}
-        <p className="travel-hint">
-          {isZh
-            ? '实心圆点有照片：悬停预览，点击查看大图；空心小圆点是去过的其他地方。挨得太近的地点会合并（带外圈），点击即可放大分开。用 + / − 或按住 Ctrl 滚动缩放。'
-            : 'Solid pins have photos — hover to preview, click to view. Hollow dots are other places I’ve been. Nearby places merge into one ringed mark — click it to zoom in. Zoom with + / − or Ctrl + scroll.'}
-        </p>
         <p className="travel-thanks">
           {isZh ? (
             <>感谢我的挚友 <a href="https://hanzhou.dev/" target="_blank" rel="noopener noreferrer">Han Zhou</a> 带来的灵感。</>

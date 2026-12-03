@@ -804,7 +804,6 @@ nav a:hover, a:hover {
   white-space: normal; /* 时间和相机参数放不下时换行，不截断 */
   background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.5));
 }
-.travel-hint,
 .travel-thanks {
   margin: 8px 0 0;
   font-size: 13px;

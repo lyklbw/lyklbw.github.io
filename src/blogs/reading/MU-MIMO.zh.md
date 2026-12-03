@@ -2,6 +2,7 @@
 title_zh: MU-MIMO
 title_en: MU-MIMO
 date: 2025-08-27
+hidden: true
 ---
 
 # MU-MIMO

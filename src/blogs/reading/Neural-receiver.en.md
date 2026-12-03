@@ -2,6 +2,7 @@
 title_zh: 神经网络接收器
 title_en: Neural Receiver
 date: 2025-08-20
+hidden: true
 ---
 
 ## Neural_Receiver 

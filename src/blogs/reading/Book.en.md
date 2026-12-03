@@ -2,6 +2,7 @@
 title_zh: 阅读
 title_en: Books to be read
 date: 2025-07-15
+hidden: true
 ---
 
 # Reading List

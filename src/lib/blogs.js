@@ -27,12 +27,20 @@ export function buildBlogList(modules) {
     if (data.title_zh) entry.title.zh = data.title_zh;
     if (data.title_en) entry.title.en = data.title_en;
     if (data.date) entry.date = data.date;
+    if (data.hidden === 'true') entry.hidden = true;
     map.set(key, entry);
   }
   return [...map.values()];
 }
 
-export const publicPosts = buildBlogList(publicModules);
+// frontmatter 写 `hidden: true` 的文章（没写完的草稿）：线上不出现在列表里；
+// 本地 dev 预览照常显示，标题前加 🚧，方便继续写。
+const DRAFT_MARK = '🚧 ';
+export const publicPosts = buildBlogList(publicModules)
+  .filter((p) => !p.hidden || import.meta.env.DEV)
+  .map((p) => (p.hidden
+    ? { ...p, title: { zh: DRAFT_MARK + (p.title.zh || p.title.en), en: DRAFT_MARK + (p.title.en || p.title.zh) } }
+    : p));
 
 function parseDate(date) {
   const [y, m, d] = String(date || '').split('-').map(Number);

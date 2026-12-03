@@ -90,6 +90,15 @@ export default function BlogPost() {
             continue;
           }
           const { data, body } = parseFrontmatter(text);
+          // 隐藏的草稿：线上直接打开链接也不显示（本地 dev 照常显示）
+          if (data.hidden === 'true' && !import.meta.env.DEV) {
+            setContent(preferredLang === 'zh'
+              ? '# 文章暂未公开\n\n这篇文章还在撰写中。'
+              : '# Not Available\n\nThis post is still being written.');
+            setRawMath(false);
+            setContentVersion((v) => v + 1);
+            return;
+          }
           setContent(body);
           setRawMath(data.raw_math === 'true');
           setContentVersion((v) => v + 1);

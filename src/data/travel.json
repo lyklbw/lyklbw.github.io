@@ -504,19 +504,19 @@
       "exif": "1/2571s | f/1.6 | ISO 50 | 30mm"
     },
     {
-      "id": "fe1a8cb5373e",
-      "src": "/images/travel/fe1a8cb5373e.jpg",
-      "thumb": "/images/travel/fe1a8cb5373e_t.jpg",
+      "id": "28794be9d2d2",
+      "src": "/images/travel/28794be9d2d2.jpg",
+      "thumb": "/images/travel/28794be9d2d2_t.jpg",
       "w": 1600,
-      "h": 1245,
+      "h": 1068,
       "lat": 34.4,
       "lng": -119.7,
       "place": {
         "en": "Santa Barbara, California, United States",
         "zh": "美国 加利福尼亚州 圣塔芭芭拉"
       },
-      "date": "2026-03-11",
-      "exif": "1/121s | f/1.6 | ISO 50 | 35mm"
+      "date": "",
+      "exif": "1/80s | f/9 | ISO 100 | 48mm"
     },
     {
       "id": "da89068a1265",
@@ -759,19 +759,19 @@
       "exif": ""
     },
     {
-      "id": "28794be9d2d2",
-      "src": "/images/travel/28794be9d2d2.jpg",
-      "thumb": "/images/travel/28794be9d2d2_t.jpg",
+      "id": "fe1a8cb5373e",
+      "src": "/images/travel/fe1a8cb5373e.jpg",
+      "thumb": "/images/travel/fe1a8cb5373e_t.jpg",
       "w": 1600,
-      "h": 1068,
+      "h": 1245,
       "lat": 34.4,
       "lng": -119.7,
       "place": {
         "en": "Santa Barbara, California, United States",
         "zh": "美国 加利福尼亚州 圣塔芭芭拉"
       },
-      "date": "",
-      "exif": "1/80s | f/9 | ISO 100 | 48mm"
+      "date": "2026-03-11",
+      "exif": "1/121s | f/1.6 | ISO 50 | 35mm"
     },
     {
       "id": "d809468371ce",

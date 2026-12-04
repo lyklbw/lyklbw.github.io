@@ -60,13 +60,13 @@ const educations = [
     school: '华中科技大学',
     degree: '工学学士',
     major: '通信工程',
-    period: '2022 - 2025',
+    period: '2022 - 2026',
     location: '武汉 中国',
     en: {
       school: 'Huazhong University of Science and Technology',
       degree: 'B.Eng.',
       major: 'Telecommunication Engineering',
-      period: '2022 - 2025',
+      period: '2022 - 2026',
       location: 'Wuhan China',
     }
   },

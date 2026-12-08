@@ -125,6 +125,16 @@ function layoutDots(points, pins, scale) {
   return { dots: dots.map((d) => ({ ...d, key: d.points.map((p) => p.key).join('|') })), absorbed };
 }
 
+// 灯箱按钮图标：用 SVG 画，保证在圆形/方形按钮里几何居中（字符 × ‹ › 的位置随字体变化）
+const Icon = ({ d }) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+const ICON_CLOSE = 'M6 6L18 18M18 6L6 18';
+const ICON_PREV = 'M15 5L8 12L15 19';
+const ICON_NEXT = 'M9 5L16 12L9 19';
+
 function Lightbox({ group, index, isZh, onClose, onIndex }) {
   const photo = group.photos[index];
   const count = group.photos.length;
@@ -157,11 +167,11 @@ function Lightbox({ group, index, isZh, onClose, onIndex }) {
             {count > 1 && <span className="travel-lightbox-count">{index + 1} / {count}</span>}
           </div>
         </figcaption>
-        <button type="button" className="travel-lightbox-close" onClick={onClose} aria-label={isZh ? '关闭' : 'Close'}>×</button>
+        <button type="button" className="travel-lightbox-close" onClick={onClose} aria-label={isZh ? '关闭' : 'Close'}><Icon d={ICON_CLOSE} /></button>
         {count > 1 && (
           <>
-            <button type="button" className="travel-lightbox-nav prev" onClick={() => onIndex((index - 1 + count) % count)} aria-label={isZh ? '上一张' : 'Previous'}>‹</button>
-            <button type="button" className="travel-lightbox-nav next" onClick={() => onIndex((index + 1) % count)} aria-label={isZh ? '下一张' : 'Next'}>›</button>
+            <button type="button" className="travel-lightbox-nav prev" onClick={() => onIndex((index - 1 + count) % count)} aria-label={isZh ? '上一张' : 'Previous'}><Icon d={ICON_PREV} /></button>
+            <button type="button" className="travel-lightbox-nav next" onClick={() => onIndex((index + 1) % count)} aria-label={isZh ? '下一张' : 'Next'}><Icon d={ICON_NEXT} /></button>
           </>
         )}
       </figure>

@@ -867,6 +867,10 @@ nav a:hover, a:hover {
   color: #fff;
   cursor: pointer;
   line-height: 1;
+  padding: 0; /* 覆盖全局 button 的左右内边距，否则图标被挤偏 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .travel-lightbox-close {
   top: 8px;
@@ -874,15 +878,14 @@ nav a:hover, a:hover {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  font-size: 22px;
 }
 .travel-lightbox-nav {
   top: 38%;
   width: 40px;
   height: 56px;
   border-radius: 6px;
-  font-size: 32px;
 }
+.travel-lightbox-nav svg { width: 22px; height: 22px; }
 .travel-lightbox-nav.prev { left: 8px; }
 .travel-lightbox-nav.next { right: 8px; }
 .travel-lightbox-close:hover,

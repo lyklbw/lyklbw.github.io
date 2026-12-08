@@ -30,7 +30,7 @@ function Bio({ isZh }) {
           <Ext href={ADVISOR_PAGES.dongZhu}>朱冬</Ext>
           副教授指导下开展综合孔径微波辐射计信号处理方面的研究，并在香港科技大学（广州）
           <Ext href={ADVISOR_PAGES.xudongWang}>王旭东</Ext>
-          教授指导下从事联邦学习方向的科研实习。
+          教授指导下从事面向神经接收机的联邦学习科研实习。
         </p>
       </div>
     );
@@ -47,7 +47,7 @@ function Bio({ isZh }) {
         Communications (EIC) at Huazhong University of Science and Technology (HUST) in 2026. During my
         undergraduate studies, I was fortunate to work with Prof. <Ext href={ADVISOR_PAGES.dongZhu}>Dong Zhu</Ext> on
         signal processing for synthetic aperture interferometric radiometers. I was also a research intern at the
-        Hong Kong University of Science and Technology (Guangzhou), working on federated learning under the
+        Hong Kong University of Science and Technology (Guangzhou), working on federated learning for neural receivers under the
         supervision of Prof. <Ext href={ADVISOR_PAGES.xudongWang}>Xudong Wang</Ext>.
       </p>
     </div>

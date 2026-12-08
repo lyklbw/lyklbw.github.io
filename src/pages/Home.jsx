@@ -142,13 +142,13 @@ const researches = [
     zh: {
       title: '国家多光谱信息处理重点实验室',
       sub: '朱冬副教授指导',
-      period: '2025.1 - 至今',
+      period: '2025.1 - 2026.8',
       meta: '信号处理',
     },
     en: {
       title: 'National Key Laboratory of Science and Technology on Multi-Spectral Information Processing, EIC HUST',
       sub: 'Supervised by Prof. Dong Zhu',
-      period: 'Jan. 2025 - Present',
+      period: 'Jan. 2025 - Aug. 2026',
       meta: 'Signal Processing',
     },
     pub: {

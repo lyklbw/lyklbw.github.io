@@ -834,12 +834,12 @@ nav a:hover, a:hover {
 }
 .travel-lightbox-figure img {
   display: block;
-  max-width: 100%;
-  max-height: 76vh;
-  width: auto;
+  /* 宽度和比例由组件按照片尺寸写在行内样式里 */
   height: auto;
   margin: 0 auto;
-  background: #111;
+  background-color: #111;
+  background-size: cover;
+  background-position: center;
 }
 .travel-lightbox-figure figcaption {
   padding: 10px 14px 12px;

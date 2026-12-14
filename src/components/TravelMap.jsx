@@ -156,10 +156,29 @@ function Lightbox({ group, index, isZh, onClose, onIndex }) {
     };
   }, [index, count, onClose, onIndex]);
 
+  // 预先下载前后两张大图，翻页时通常已在缓存里
+  useEffect(() => {
+    if (count < 2) return;
+    for (const j of new Set([(index + 1) % count, (index - 1 + count) % count])) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = group.photos[j].src;
+    }
+  }, [group, index, count]);
+
+  // 大图框按照片比例预先定好尺寸；大图下载完之前，先用预览里已缓存的缩略图垫底（显示为背景），
+  // 不会出现空白框。key 让每张照片换一个新的 <img>，避免旧照片残留到新照片加载完
+  const ratio = photo.w / photo.h;
+  const frame = {
+    width: `min(1100px, 94vw, calc(76vh * ${ratio.toFixed(4)}))`,
+    aspectRatio: `${photo.w} / ${photo.h}`,
+    backgroundImage: `url(${photo.thumb})`,
+  };
+
   return (
     <div className="travel-lightbox" role="dialog" aria-modal="true" onClick={onBackdrop}>
       <figure className="travel-lightbox-figure" onClick={(e) => e.stopPropagation()}>
-        <img src={photo.src} alt={placeText(photo.place, isZh)} width={photo.w} height={photo.h} />
+        <img key={photo.id} src={photo.src} alt={placeText(photo.place, isZh)} width={photo.w} height={photo.h} style={frame} fetchpriority="high" />
         <figcaption>
           <div className="travel-lightbox-place">{placeText(photo.place, isZh)}</div>
           <div className="travel-lightbox-meta">

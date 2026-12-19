@@ -9,6 +9,21 @@
   },
   "photos": [
     {
+      "id": "be086ee91b02",
+      "src": "/images/travel/be086ee91b02.jpg",
+      "thumb": "/images/travel/be086ee91b02_t.jpg",
+      "w": 1068,
+      "h": 1600,
+      "lat": 43.1,
+      "lng": -79.1,
+      "place": {
+        "en": "Niagara Falls, New York, United States",
+        "zh": "美国 纽约州 尼亚加拉瀑布"
+      },
+      "date": "2026-12-18",
+      "exif": "1/640s | f/6.3 | ISO 320 | 135mm"
+    },
+    {
       "id": "427f7144754f",
       "src": "/images/travel/427f7144754f.jpg",
       "thumb": "/images/travel/427f7144754f_t.jpg",
@@ -714,6 +729,21 @@
       "exif": "1/100s | f/1.8 | ISO 160 | 75mm"
     },
     {
+      "id": "fe1a8cb5373e",
+      "src": "/images/travel/fe1a8cb5373e.jpg",
+      "thumb": "/images/travel/fe1a8cb5373e_t.jpg",
+      "w": 1600,
+      "h": 1245,
+      "lat": 34.4,
+      "lng": -119.7,
+      "place": {
+        "en": "Santa Barbara, California, United States",
+        "zh": "美国 加利福尼亚州 圣塔芭芭拉"
+      },
+      "date": "2026-03-11",
+      "exif": "1/121s | f/1.6 | ISO 50 | 35mm"
+    },
+    {
       "id": "3f4f9d8fb63d",
       "src": "/images/travel/3f4f9d8fb63d.jpg",
       "thumb": "/images/travel/3f4f9d8fb63d_t.jpg",
@@ -757,21 +787,6 @@
       },
       "date": "",
       "exif": ""
-    },
-    {
-      "id": "fe1a8cb5373e",
-      "src": "/images/travel/fe1a8cb5373e.jpg",
-      "thumb": "/images/travel/fe1a8cb5373e_t.jpg",
-      "w": 1600,
-      "h": 1245,
-      "lat": 34.4,
-      "lng": -119.7,
-      "place": {
-        "en": "Santa Barbara, California, United States",
-        "zh": "美国 加利福尼亚州 圣塔芭芭拉"
-      },
-      "date": "2026-03-11",
-      "exif": "1/121s | f/1.6 | ISO 50 | 35mm"
     },
     {
       "id": "d809468371ce",
@@ -889,6 +904,36 @@
       "place": {
         "en": "Shanghai, China",
         "zh": "中国 上海"
+      },
+      "date": "",
+      "exif": ""
+    },
+    {
+      "id": "4d4b8d8f5564",
+      "src": "/images/travel/4d4b8d8f5564.jpg",
+      "thumb": "/images/travel/4d4b8d8f5564_t.jpg",
+      "w": 900,
+      "h": 1600,
+      "lat": 42.9,
+      "lng": -78.9,
+      "place": {
+        "en": "Buffalo, New York, United States",
+        "zh": "美国 纽约州 布法罗"
+      },
+      "date": "",
+      "exif": ""
+    },
+    {
+      "id": "3ce0252e3e84",
+      "src": "/images/travel/3ce0252e3e84.jpg",
+      "thumb": "/images/travel/3ce0252e3e84_t.jpg",
+      "w": 1600,
+      "h": 900,
+      "lat": 43.1,
+      "lng": -79.1,
+      "place": {
+        "en": "Niagara Falls, New York, United States",
+        "zh": "美国 纽约州 尼亚加拉瀑布"
       },
       "date": "",
       "exif": ""
